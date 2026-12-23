@@ -60,13 +60,14 @@ jobs:
           name: NooruEditingAgent-apk
           path: out/
 
-      - name: Publish to the latest release
+      - name: Publish the release asset
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -e
-          if ! gh release view latest >/dev/null 2>&1; then
-            gh release create latest --title "Nooru Editing Agent (latest build)" --notes "The newest build. Download the APK below and install it." --prerelease
+          TAG="v${{ github.run_number }}"
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --title "Nooru Editing Agent $TAG" --notes "Build $TAG. Download the APK below and install it."
           fi
-          gh release upload latest out/NooruEditingAgent.apk --clobber
-          echo "https://github.com/${{ github.repository }}/releases/download/latest/NooruEditingAgent.apk"
+          gh release upload "$TAG" out/NooruEditingAgent.apk --clobber
+          echo "APK_URL=https://github.com/${{ github.repository }}/releases/download/$TAG/NooruEditingAgent.apk"
