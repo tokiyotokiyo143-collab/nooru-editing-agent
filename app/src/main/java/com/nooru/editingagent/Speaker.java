@@ -14,11 +14,18 @@ public final class Speaker {
         void onDone();
     }
 
+    /** Gives back the audio file, or null when the phone cannot write one. */
+    public interface OnFile {
+        void onFile(java.io.File file);
+    }
+
     private TextToSpeech tts;
     private boolean ready;
     private boolean tamil;
     private String pending;
     private Done pendingDone;
+    private OnFile pendingFile;
+    private java.io.File pendingTarget;
 
     public Speaker(Context ctx) {
         tts = new TextToSpeech(ctx.getApplicationContext(), status -> {
@@ -42,6 +49,13 @@ public final class Speaker {
                 pendingDone = null;
                 speak(say, done);
             }
+            if (pendingFile != null) {
+                OnFile f = pendingFile;
+                java.io.File target = pendingTarget;
+                pendingFile = null;
+                pendingTarget = null;
+                speakToFile(lastText, target, f);
+            }
         });
         tts.setOnUtteranceProgressListener(new UtteranceProgressListener() {
             @Override
@@ -50,6 +64,16 @@ public final class Speaker {
 
             @Override
             public void onDone(String utteranceId) {
+                if (utteranceId != null && utteranceId.startsWith("file-")) {
+                    OnFile f = pendingFile;
+                    java.io.File target = pendingTarget;
+                    pendingFile = null;
+                    pendingTarget = null;
+                    if (f != null) {
+                        f.onFile(target);
+                    }
+                    return;
+                }
                 Done d = pendingDone;
                 pendingDone = null;
                 if (d != null) {
@@ -70,7 +94,10 @@ public final class Speaker {
 
     /** Kept for the day a Tamil-script reply is needed. */
 
+    private String lastText = "";
+
     public void speak(String text, Done done) {
+        lastText = text;
         if (text == null || text.trim().isEmpty()) {
             if (done != null) {
                 done.onDone();
@@ -85,6 +112,39 @@ public final class Speaker {
         pendingDone = done;
         Bundle params = new Bundle();
         tts.speak(text, TextToSpeech.QUEUE_FLUSH, params, "nooru-" + System.currentTimeMillis());
+    }
+
+    /**
+     * Writes the reply as an audio file so it can be shown as a voice note he plays, pauses and replays,
+     * like a WhatsApp voice message, instead of the phone talking at him.
+     */
+    public void speakToFile(String text, java.io.File target, OnFile cb) {
+        lastText = text;
+        if (text == null || text.trim().isEmpty() || tts == null) {
+            cb.onFile(null);
+            return;
+        }
+        if (!ready) {
+            pendingFile = cb;
+            pendingTarget = target;
+            return;
+        }
+        try {
+            java.io.File dir = target.getParentFile();
+            if (dir != null && !dir.exists()) {
+                dir.mkdirs();
+            }
+            if (target.exists()) {
+                target.delete();
+            }
+            Bundle params = new Bundle();
+            int r = tts.synthesizeToFile(text, params, target, "file-" + System.currentTimeMillis());
+            if (r != TextToSpeech.SUCCESS) {
+                cb.onFile(null);
+            }
+        } catch (Exception e) {
+            cb.onFile(null);
+        }
     }
 
     public void stop() {

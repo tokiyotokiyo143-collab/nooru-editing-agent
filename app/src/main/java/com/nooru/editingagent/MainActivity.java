@@ -55,6 +55,7 @@ public class MainActivity extends Activity
     private EditText input;
     private Button micButton;
     private MediaPlayer player;
+    private String playingPath;
 
     private final List<Uri> clipUris = new ArrayList<>();
     private final List<ClipInfo> clips = new ArrayList<>();
@@ -68,6 +69,7 @@ public class MainActivity extends Activity
         speaker = new Speaker(this);
         voice = new VoiceInput();
         buildUi();
+        currentPlan = PlanStore.fromJson(store.currentPlan());
         if (store.account().isEmpty()) {
             showAccountGate();
         } else {
@@ -86,6 +88,7 @@ public class MainActivity extends Activity
     protected void onResume() {
         super.onResume();
         CapCutAccessibilityService.setChatListener(this);
+        CapCutAccessibilityService.setAppVisible(true);
         for (String m : CapCutAccessibilityService.drainPending()) {
             appSay(m);
         }
@@ -94,6 +97,7 @@ public class MainActivity extends Activity
 
     @Override
     protected void onPause() {
+        CapCutAccessibilityService.setAppVisible(false);
         CapCutAccessibilityService.setChatListener(null);
         super.onPause();
     }
@@ -307,6 +311,7 @@ public class MainActivity extends Activity
             if (r.keepOnly && currentPlan != null) {
                 EditPlan narrowed = currentPlan.withOnly(r.items);
                 currentPlan = narrowed;
+                store.setCurrentPlan(PlanStore.toJson(narrowed));
                 showPlan(narrowed, true);
                 lastRequest = r;
                 return;
@@ -316,10 +321,13 @@ public class MainActivity extends Activity
             return;
         }
         if (r.approve) {
+            if (currentPlan == null) {
+                currentPlan = PlanStore.fromJson(store.currentPlan());
+            }
             if (currentPlan != null) {
                 startRun();
             } else {
-                newIdea(new ParsedRequest(""));
+                appSay("Idea save aagala. Marubadiyum oru idea kekkunga - \"trim pannu\" madhiri sollunga.");
             }
             return;
         }
@@ -337,6 +345,7 @@ public class MainActivity extends Activity
         EditPlan plan = IdeaEngine.generate(req, clips, variant);
         store.setVariant(variant + 1);
         currentPlan = plan;
+        store.setCurrentPlan(PlanStore.toJson(plan));
         showPlan(plan, false);
     }
 
@@ -347,12 +356,29 @@ public class MainActivity extends Activity
         Store.Msg m = new Store.Msg(Store.Msg.FROM_APP, plan.renderForChat());
         m.isPlan = true;
         addMsg(m);
-        speaker.speak(plan.renderForSpeech(), null);
+        voiceReply(plan.renderForSpeech());
+    }
+
+    /** The spoken idea is written to an audio file and shown as a voice note he can play, pause, replay. */
+    private void voiceReply(String text) {
+        java.io.File dir = new java.io.File(getFilesDir(), "notes");
+        java.io.File out = new java.io.File(dir, "reply-" + System.currentTimeMillis() + ".wav");
+        speaker.speakToFile(text, out, file -> runOnUiThread(() -> {
+            if (file == null || !file.exists() || file.length() == 0) {
+                return;
+            }
+            Store.Msg m = new Store.Msg(Store.Msg.FROM_APP, "");
+            m.audioPath = file.getAbsolutePath();
+            addMsg(m);
+        }));
     }
 
     private void startRun() {
         if (currentPlan == null) {
-            appSay("Modhalla oru idea venum.");
+            currentPlan = PlanStore.fromJson(store.currentPlan());
+        }
+        if (currentPlan == null) {
+            appSay("Idea kaanala. Marubadiyum sollunga: \"trim, text, music\" madhiri.");
             return;
         }
         if (CapCutAccessibilityService.get() == null) {
@@ -394,8 +420,16 @@ public class MainActivity extends Activity
     }
 
     @Override
-    public void onPlayNote(String path) {
+    public boolean onPlayNote(String path) {
         try {
+            if (player != null && path.equals(playingPath) && player.isPlaying()) {
+                player.pause();
+                return false;
+            }
+            if (player != null && path.equals(playingPath)) {
+                player.start();
+                return true;
+            }
             if (player != null) {
                 player.release();
             }
@@ -403,8 +437,17 @@ public class MainActivity extends Activity
             player.setDataSource(path);
             player.prepare();
             player.start();
+            playingPath = path;
+            player.setOnCompletionListener(mp -> {
+                try {
+                    mp.seekTo(0);
+                } catch (Exception ignored) {
+                }
+            });
+            return true;
         } catch (Exception e) {
             Toast.makeText(this, "Indha voice note play aagala", Toast.LENGTH_SHORT).show();
+            return false;
         }
     }
 
@@ -509,8 +552,7 @@ public class MainActivity extends Activity
             long ms = dur == null ? 0 : Long.parseLong(dur);
             int width = w == null ? 0 : Integer.parseInt(w);
             int height = h == null ? 0 : Integer.parseInt(h);
-            String name = uri.getLastPathSegment() == null ? "clip" : uri.getLastPathSegment();
-            return new ClipInfo(name, ms, width, height, 0);
+            return new ClipInfo(displayName(uri), ms, width, height, 0);
         } catch (Exception e) {
             return ClipInfo.unknown("clip");
         } finally {
@@ -519,6 +561,28 @@ public class MainActivity extends Activity
             } catch (Exception ignored) {
             }
         }
+    }
+
+    /** The real file name of the picked video, not the content:// number. */
+    private String displayName(Uri uri) {
+        try (android.database.Cursor c = getContentResolver().query(uri, null, null, null, null)) {
+            if (c != null && c.moveToFirst()) {
+                int i = c.getColumnIndex(android.provider.OpenableColumns.DISPLAY_NAME);
+                if (i >= 0) {
+                    String n = c.getString(i);
+                    if (n != null && !n.trim().isEmpty()) {
+                        return n;
+                    }
+                }
+            }
+        } catch (Exception ignored) {
+        }
+        String last = uri.getLastPathSegment();
+        if (last == null) {
+            return "clip";
+        }
+        int slash = last.lastIndexOf('/');
+        return slash >= 0 ? last.substring(slash + 1) : last;
     }
 
     // ---------------- plus menu ----------------

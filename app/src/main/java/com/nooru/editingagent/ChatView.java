@@ -20,7 +20,8 @@ public final class ChatView {
 
         void onSharePlan();
 
-        void onPlayNote(String path);
+        /** Returns true when it is now playing, false when it paused. */
+        boolean onPlayNote(String path);
     }
 
     private final Activity activity;
@@ -51,7 +52,10 @@ public final class ChatView {
             Button play = new Button(activity);
             play.setText("▶  Voice note");
             play.setAllCaps(false);
-            play.setOnClickListener(v -> actions.onPlayNote(m.audioPath));
+            play.setOnClickListener(v -> {
+                boolean playing = actions.onPlayNote(m.audioPath);
+                play.setText(playing ? "⏸  Pause" : "▶  Voice note");
+            });
             row.addView(play);
         }
 

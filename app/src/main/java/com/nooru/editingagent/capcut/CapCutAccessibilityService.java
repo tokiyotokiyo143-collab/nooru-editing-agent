@@ -47,6 +47,8 @@ public class CapCutAccessibilityService extends AccessibilityService {
     private static int stepIndex = 0;
     private static boolean running = false;
     private static Chat chatListener;
+    /** True only while the chat screen is in front. Nothing is drawn on his screen when it is false. */
+    private static boolean appVisible;
     private static final List<String> PENDING = new ArrayList<>();
 
     private final Handler handler = new Handler(Looper.getMainLooper());
@@ -72,6 +74,21 @@ public class CapCutAccessibilityService extends AccessibilityService {
         chatListener = c;
     }
 
+    /**
+     * Called from the chat screen. When he leaves the app the run stops and the panel is taken off the
+     * screen: it must never sit on top of him, and it must never come back on its own.
+     */
+    public static void setAppVisible(boolean visible) {
+        appVisible = visible;
+        if (!visible && instance != null) {
+            running = false;
+            instance.teachKey = null;
+            instance.handler.removeCallbacksAndMessages(null);
+            instance.hidePanel();
+            instance.hideHighlight();
+        }
+    }
+
     /** Messages the chat may have missed while it was not on screen. */
     public static List<String> drainPending() {
         List<String> out = new ArrayList<>(PENDING);
@@ -94,6 +111,7 @@ public class CapCutAccessibilityService extends AccessibilityService {
         if (instance != null) {
             instance.teachKey = null;
             instance.hideHighlight();
+            instance.hidePanel();
             instance.say(why == null ? "Niruthitten." : why);
         }
     }
@@ -157,10 +175,18 @@ public class CapCutAccessibilityService extends AccessibilityService {
         if (!running) {
             return;
         }
+        if (!appVisible) {
+            // He is not in the app any more: stop quietly, draw nothing.
+            running = false;
+            hidePanel();
+            hideHighlight();
+            return;
+        }
         if (stepIndex >= PLAN.size()) {
             running = false;
-            showPanel("Mudinjadhu", "Ella step-um mudinjadhu. Export aanadhum oru thadava paarunga.", false);
             say("Ella step-um mudinjadhu.");
+            showPanel("Mudinjadhu", "Ella step-um mudinjadhu. Export aanadhum oru thadava paarunga.", false);
+            autoHide(6000);
             return;
         }
         EditStep step = PLAN.get(stepIndex);
@@ -192,6 +218,7 @@ public class CapCutAccessibilityService extends AccessibilityService {
                     say("'" + LabelMap.titleFor(step.actionKey) + "'-a tattinen, aana screen maarala. Niruthitten.");
                     running = false;
                     showPanel("Niruthitten", "Screen maarala. Neenga oru thadava paathu sollunga.", false);
+                    autoHide(6000);
                     return;
                 }
                 if ("export_open".equals(step.actionKey)) {
@@ -332,8 +359,17 @@ public class CapCutAccessibilityService extends AccessibilityService {
 
     // ---------------- the panel he watches ----------------
 
+    /** A message panel is not a fixture: it goes away by itself. */
+    private void autoHide(int millis) {
+        handler.postDelayed(() -> {
+            if (!running) {
+                hidePanel();
+            }
+        }, millis);
+    }
+
     private void showPanel(String title, String body, boolean showDone) {
-        if (windowManager == null) {
+        if (windowManager == null || !appVisible) {
             return;
         }
         if (!Settings.canDrawOverlays(this)) {
@@ -455,9 +491,10 @@ public class CapCutAccessibilityService extends AccessibilityService {
     private void say(String text) {
         if (chatListener != null) {
             chatListener.onDriverMessage(text);
-        } else {
+        } else if (appVisible) {
             PENDING.add(text);
         }
+        // With the app closed there is nobody to tell: the run is already stopped, and the panel is gone.
     }
 
     private int dp(int v) {
