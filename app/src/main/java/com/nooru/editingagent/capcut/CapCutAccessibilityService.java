@@ -194,10 +194,39 @@ public class CapCutAccessibilityService extends AccessibilityService {
                     showPanel("நிறுத்திட்டேன்", "திரை மாறல. நீங்க ஒரு தடவை பாத்து சொல்லுங்க.", false);
                     return;
                 }
+                if ("export_open".equals(step.actionKey)) {
+                    verifyExportPanel();
+                }
                 stepIndex++;
                 handler.postDelayed(this::runCurrentStep, 800);
             }, 1400);
         }, 800);
+    }
+
+    /** Reads the export panel back and says what it actually sees, instead of assuming. */
+    private void verifyExportPanel() {
+        AccessibilityNodeInfo root = getRootInActiveWindow();
+        if (root == null) {
+            say("எக்ஸ்போர்ட் பேனலைப் படிக்க முடியல - நீங்க ஒரு தடவை பாத்து சொல்லுங்க.");
+            return;
+        }
+        StringBuilder b = new StringBuilder();
+        collect(root, b, 0);
+        String text = b.toString();
+        boolean full = text.contains("1080");
+        boolean fps = text.contains("30") || text.contains("60");
+        boolean bitrate = text.contains("Higher") || text.contains("Recommended");
+        boolean codec = text.contains("264") || text.toLowerCase(Locale.ROOT).contains("h264");
+        if (full && fps && bitrate) {
+            say("எக்ஸ்போர்ட் செட்டிங்ஸ் சரியா இருக்கு: 1080p, " + (text.contains("60") ? "60" : "30")
+                    + " fps, " + (text.contains("Higher") ? "Higher" : "Recommended")
+                    + (codec ? ", H.264" : "") + ".");
+        } else {
+            say("எக்ஸ்போர்ட் பேனல்ல இதைப் பார்த்தேன்: " + (full ? "1080p உண்டு" : "1080p காணல")
+                    + ", " + (fps ? "fps உண்டு" : "fps காணல")
+                    + ", " + (bitrate ? "bitrate உண்டு" : "bitrate காணல")
+                    + ". இல்லாததை நீங்க செட் பண்ணுங்க.");
+        }
     }
 
     private void onDonePressed() {
