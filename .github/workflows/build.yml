@@ -65,22 +65,8 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -e
-          TAG=latest
-          CODE=$(curl -sS -o /tmp/rel.json -w '%{http_code}' -H "Authorization: Bearer $GH_TOKEN" \
-            -H "Accept: application/vnd.github+json" \
-            https://api.github.com/repos/${{ github.repository }}/releases/tags/$TAG)
-          if [ "$CODE" != "200" ]; then
-            cat > /tmp/new.json <<JSON
-            {"tag_name":"$TAG","name":"Nooru Editing Agent (latest build)","body":"The newest build. Download the APK below and install it.","prerelease":true}
-JSON
-            curl -sS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
-              https://api.github.com/repos/${{ github.repository }}/releases -d @/tmp/new.json > /tmp/rel.json
+          if ! gh release view latest >/dev/null 2>&1; then
+            gh release create latest --title "Nooru Editing Agent (latest build)" --notes "The newest build. Download the APK below and install it." --prerelease
           fi
-          RID=$(python3 -c "import json;print(json.load(open('/tmp/rel.json'))['id'])")
-          for asset in $(curl -sS -H "Authorization: Bearer $GH_TOKEN" https://api.github.com/repos/${{ github.repository }}/releases/$RID/assets | python3 -c "import json,sys;print(' '.join(str(a['id']) for a in json.load(sys.stdin) if a['name']=='NooruEditingAgent.apk'))"); do
-            curl -sS -X DELETE -H "Authorization: Bearer $GH_TOKEN" https://api.github.com/repos/${{ github.repository }}/releases/assets/$asset
-          done
-          UP=$(python3 -c "import json;print(json.load(open('/tmp/rel.json'))['upload_url'].split('{')[0])")
-          curl -sS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Content-Type: application/vnd.android.package-archive" \
-            "$UP?name=NooruEditingAgent.apk" --data-binary @out/NooruEditingAgent.apk > /tmp/asset.json
-          python3 -c "import json;print('APK_URL='+json.load(open('/tmp/asset.json'))['browser_download_url'])"
+          gh release upload latest out/NooruEditingAgent.apk --clobber
+          echo "https://github.com/${{ github.repository }}/releases/download/latest/NooruEditingAgent.apk"
