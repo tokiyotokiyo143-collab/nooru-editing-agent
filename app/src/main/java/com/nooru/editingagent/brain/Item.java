@@ -2,33 +2,35 @@ package com.nooru.editingagent.brain;
 
 /** One kind of editing work the app knows how to do, straight from the knowledge base. */
 public enum Item {
-    SETUP("Setup", "செட்டப்", "0"),
-    TRIM("Trim and cut", "கட் பண்ணுவது", "1"),
-    JCUT("J-cut / L-cut", "சவுண்ட் ஜாயின்", "2"),
-    SPEED("Speed ramp", "ஸ்பீடு", "3"),
-    TRANSITION("Transition", "டிரான்சிஷன்", "4"),
-    TEXT("Text", "டெக்ஸ்ட்", "5"),
-    CAPTIONS("Captions", "கேப்ஷன்", "5"),
-    SFX("Sound effect", "சவுண்ட் எஃபெக்ட்", "6"),
-    MUSIC("Background music", "பேக்ரவுண்ட் மியூசிக்", "7"),
-    COLOUR("Colour and clarity", "கலர் தெளிவு", "8"),
-    EXPORT("Export", "எக்ஸ்போர்ட்", "9"),
-    KEYFRAME("Keyframe zoom", "ஜூம் கீஃப்ரேம்", "10"),
-    BLUR_BG("Blurred background", "பின்னணி ப்ளர்", "10"),
-    OVERLAY("Overlay photo", "ஓவர்லே போட்டோ", "10"),
-    MAGNIFIER("Circle magnifier", "வட்ட ஜூம்", "10");
+    SETUP("Setup", "Setup", "0"),
+    TRIM("Trim and cut", "Cut pandradhu", "1"),
+    JCUT("J-cut / L-cut", "Sound join", "2"),
+    SPEED("Speed ramp", "Speed", "3"),
+    TRANSITION("Transition", "Transition", "4"),
+    TEXT("Text", "Text", "5"),
+    CAPTIONS("Captions", "Captions", "5"),
+    SFX("Sound effect", "Sound effect", "6"),
+    MUSIC("Background music", "Background music", "7"),
+    COLOUR("Colour and clarity", "Colour clarity", "8"),
+    EXPORT("Export", "Export", "9"),
+    KEYFRAME("Keyframe zoom", "Zoom keyframe", "10"),
+    BLUR_BG("Blurred background", "Background blur", "10"),
+    OVERLAY("Overlay photo", "Overlay photo", "10"),
+    MAGNIFIER("Circle magnifier", "Circle zoom", "10");
 
     public final String english;
-    public final String tamil;
+    /** How he talks: Tamil in English letters, the way he types it. */
+    public final String tanglish;
+    /** Knowledge base section number, used to keep steps in the order the guide teaches. */
     public final String section;
 
-    Item(String english, String tamil, String section) {
+    Item(String english, String tanglish, String section) {
         this.english = english;
-        this.tamil = tamil;
+        this.tanglish = tanglish;
         this.section = section;
     }
 
     public String label() {
-        return english + " / " + tamil;
+        return english + " / " + tanglish;
     }
 }

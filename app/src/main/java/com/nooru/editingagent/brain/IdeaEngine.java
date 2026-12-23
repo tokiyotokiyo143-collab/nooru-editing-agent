@@ -119,24 +119,24 @@ public final class IdeaEngine {
     }
 
     private static String title(ParsedRequest req, String pace, String sound, boolean captions) {
-        String subject = req.mentionsShop ? "சர்வீஸ் ரீல்" : "ப்ராடக்ட் ரீல்";
-        String paceWord = "tight".equals(pace) ? "வேகமான கட்"
-                : ("relaxed".equals(pace) ? "மெதுவான ஷாட்" : "நேரான கட்டிங்");
-        String soundWord = "bold".equals(sound) ? "பீட்-சிங்க்" : "லேசான சவுண்ட்";
-        String tail = captions ? " · கேப்ஷன்" : "";
+        String subject = req.mentionsShop ? "Service reel" : "Product reel";
+        String paceWord = "tight".equals(pace) ? "fast cut"
+                : ("relaxed".equals(pace) ? "slow shot" : "clean cutting");
+        String soundWord = "bold".equals(sound) ? "beat-sync" : "light sound";
+        String tail = captions ? " · captions" : "";
         return subject + " · " + paceWord + " · " + soundWord + tail;
     }
 
     private static String summary(ParsedRequest req, List<ClipInfo> clips, int target, int steps,
                                   String pace, String colour, String zoom) {
-        String colourWord = "warm".equals(colour) ? "வெதுவெதுப்பான கலர்"
-                : ("cool".equals(colour) ? "கூல் டோன்" : "இயற்கையான கலர்");
-        String zoomWord = "push".equals(zoom) ? "மெதுவா ஜூம்-இன்"
-                : ("pan".equals(zoom) ? "பக்கவாட்டு நகர்வு" : "ஜூம் இல்லாம");
-        String paceWord = "tight".equals(pace) ? "வேகமா போகும்"
-                : ("relaxed".equals(pace) ? "நிதானமா போகும்" : "சராசரி வேகம்");
+        String colourWord = "warm".equals(colour) ? "warm colour"
+                : ("cool".equals(colour) ? "cool tone" : "natural colour");
+        String zoomWord = "push".equals(zoom) ? "medhuva zoom-in"
+                : ("pan".equals(zoom) ? "side-a nagaruvom" : "zoom illama");
+        String paceWord = "tight".equals(pace) ? "vegama pogum"
+                : ("relaxed".equals(pace) ? "nidhanama pogum" : "normal speed");
         return String.format(Locale.US,
-                "%d க்ளிப் · சுமாரா %d செகண்ட் · %d படிகள். %s, %s, %s.",
+                "%d clips · sumara %d seconds · %d steps. %s, %s, %s.",
                 Math.max(1, clips.size()), target, steps, paceWord, colourWord, zoomWord);
     }
 }

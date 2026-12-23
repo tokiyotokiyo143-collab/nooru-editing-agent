@@ -49,7 +49,7 @@ public final class ChatView {
 
         if (m.audioPath != null && !m.audioPath.isEmpty()) {
             Button play = new Button(activity);
-            play.setText("▶  வாய்ஸ் நோட்");
+            play.setText("▶  Voice note");
             play.setAllCaps(false);
             play.setOnClickListener(v -> actions.onPlayNote(m.audioPath));
             row.addView(play);
@@ -74,9 +74,9 @@ public final class ChatView {
             LinearLayout buttons = new LinearLayout(activity);
             buttons.setOrientation(LinearLayout.HORIZONTAL);
             buttons.setPadding(0, dp(6), 0, 0);
-            buttons.addView(smallButton("செய்", actions::onDoIt));
-            buttons.addView(smallButton("வேற ஐடியா", actions::onAnotherIdea));
-            buttons.addView(smallButton("Instinct-க்கு", actions::onSharePlan));
+            buttons.addView(smallButton("Sei", actions::onDoIt));
+            buttons.addView(smallButton("Vera idea", actions::onAnotherIdea));
+            buttons.addView(smallButton("Instinct-ku", actions::onSharePlan));
             row.addView(buttons);
         }
 

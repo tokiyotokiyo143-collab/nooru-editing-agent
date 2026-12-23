@@ -194,6 +194,51 @@ public class BrainTest {
         }
     }
 
+    private static boolean hasTamilScript(String s) {
+        for (int i = 0; i < s.length(); i++) {
+            char c = s.charAt(i);
+            if (c >= '\u0B80' && c <= '\u0BFF') {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Test
+    public void everythingHeReadsIsTanglishNotTamilScript() {
+        String[] asks = {"service video, trim, text, music", "trim mattum", "", "sound effect venum 30 seconds",
+                "blur background pannu", "colour and clarity"};
+        for (String ask : asks) {
+            ParsedRequest r = IntentParser.parse(ask);
+            for (int i = 0; i < 40; i++) {
+                EditPlan p = IdeaEngine.generate(r, clips(3, 11), i);
+                assertFalse("plan text has Tamil script: " + p.renderForChat(),
+                        hasTamilScript(p.renderForChat()));
+                assertFalse("spoken text has Tamil script", hasTamilScript(p.renderForSpeech()));
+                assertFalse("title has Tamil script", hasTamilScript(p.title));
+                for (EditStep s : p.steps) {
+                    assertFalse("step title has Tamil script: " + s.title, hasTamilScript(s.title));
+                    assertFalse("step detail has Tamil script: " + s.detail, hasTamilScript(s.detail));
+                    assertFalse("step spoken has Tamil script: " + s.spoken, hasTamilScript(s.spoken));
+                }
+            }
+        }
+        assertFalse(hasTamilScript(IntentParser.clarifyLine()));
+        assertFalse(hasTamilScript(IntentParser.parse("trim pannu").understoodLine()));
+        assertFalse(hasTamilScript(EditPlan.describe(EnumSet.of(Item.TRIM, Item.MUSIC))));
+    }
+
+    @Test
+    public void learnDataFileIsTanglishToo() throws Exception {
+        java.io.File f = new java.io.File("src/main/assets/kb.json");
+        if (!f.exists()) {
+            f = new java.io.File("app/src/main/assets/kb.json");
+        }
+        assertTrue("kb.json not found from " + new java.io.File(".").getAbsolutePath(), f.exists());
+        String json = new String(java.nio.file.Files.readAllBytes(f.toPath()), "UTF-8");
+        assertFalse("kb.json still has Tamil script", hasTamilScript(json));
+    }
+
     @Test
     public void emptyClipsStillGiveAUsablePlan() {
         EditPlan p = IdeaEngine.generate(new ParsedRequest(""), new ArrayList<>(), 0);

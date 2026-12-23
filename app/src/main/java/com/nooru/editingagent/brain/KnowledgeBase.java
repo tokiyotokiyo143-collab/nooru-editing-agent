@@ -7,6 +7,7 @@ import java.util.Locale;
 /**
  * The app's brain: every rule here comes from the CapCut knowledge base (sections 0 to 10) plus his own
  * standing instructions about how his reels should look. Nothing is invented outside those two sources.
+ * All of it is written the way he talks: Tamil in English letters, mixed with English editing words.
  */
 public final class KnowledgeBase {
 
@@ -20,7 +21,7 @@ public final class KnowledgeBase {
         public final String textAnim;  // pop | fade | type
         public final String musicStyle; // soft | lofi | beat
         public final String zoom;      // none | push | pan
-        public final String colour;    // clean | warm
+        public final String colour;    // clean | warm | cool
         public final boolean captions;
         public final boolean transition;
         public final boolean shop;
@@ -46,14 +47,6 @@ public final class KnowledgeBase {
 
         public int clipCount() {
             return clips.isEmpty() ? 1 : clips.size();
-        }
-
-        public double totalSeconds() {
-            double t = 0;
-            for (ClipInfo c : clips) {
-                t += c.seconds();
-            }
-            return t > 0 ? t : 15.0 * clipCount();
         }
 
         public double inPoint(ClipInfo c) {
@@ -114,15 +107,15 @@ public final class KnowledgeBase {
 
     private static List<EditStep> setup(Ctx c) {
         List<EditStep> s = new ArrayList<>();
-        s.add(new EditStep(Item.SETUP, "புது ப்ராஜெக்ட்",
-                "CapCut → New project → " + c.clipCount() + " clips tick → Add.",
-                "முதல்ல CapCut-ல new project, க்ளிப்ஸ் டிக் பண்ணி Add பண்ணுங்க.", "new_project", false));
-        String ratio = "Ratio → 9:16 (deselect any clip first).";
+        s.add(new EditStep(Item.SETUP, "Pudhu project",
+                "CapCut → New project → " + c.clipCount() + " clips tick pannunga → Add.",
+                "Modhalla CapCut-la new project, clips tick panni Add pannunga.", "new_project", false));
+        String ratio = "Ratio → 9:16 (clip edhuvum select aagaama irukanum).";
         if (!c.clips.isEmpty() && !c.clips.get(0).isPortrait()) {
-            ratio += " இந்த க்ளிப் நீளமா இருக்கு, 9:16-ல வெட்டும் - ஃப்ரேம் சரியா இருக்கான்னு பாருங்க.";
+            ratio += " Indha clip neelama irukku, 9:16-la vettum - frame sariya irukka paarunga.";
         }
-        s.add(new EditStep(Item.SETUP, "9:16 ரேஷியோ",
-                ratio, "ரேஷியோ 9:16 செட் பண்ணுங்க. ரீல் செங்குத்தா தான் இருக்கணும்.", "ratio_9_16", false));
+        s.add(new EditStep(Item.SETUP, "9:16 ratio",
+                ratio, "Ratio 9:16 set pannunga. Reel neraa, vertical-a irukanum.", "ratio_9_16", false));
         return s;
     }
 
@@ -130,54 +123,54 @@ public final class KnowledgeBase {
         List<EditStep> s = new ArrayList<>();
         int i = 1;
         for (ClipInfo clip : c.clips) {
-            s.add(new EditStep(Item.TRIM, "க்ளிப் " + i + " ட்ரிம்",
+            s.add(new EditStep(Item.TRIM, "Clip " + i + " trim",
                     "clip " + i + ": " + ts(c.inPoint(clip)) + " → " + ts(c.outPoint(clip))
-                            + " (இரண்டு ஓரத்தையும் இழுத்து வெட்டுங்க).",
-                    "க்ளிப் " + i + "-ஐ " + ts(c.inPoint(clip)) + "-ல இருந்து " + ts(c.outPoint(clip)) + " வரை வெட்டுங்க.",
-                    "timeline_zoom", true));
+                            + " (rendu orathayum iluthu vettunga).",
+                    "Clip " + i + "-ai " + ts(c.inPoint(clip)) + "-la irundhu " + ts(c.outPoint(clip))
+                            + " varaikkum vettunga.", "timeline_zoom", true));
             i++;
         }
         if (c.clips.isEmpty()) {
-            s.add(new EditStep(Item.TRIM, "ஒவ்வொரு க்ளிப்பும் ட்ரிம்",
-                    "ஒவ்வொரு க்ளிப்பின் இரு ஓரத்தையும் இழுத்து, தேவையில்லாத முதல்-கடைசி பகுதியை வெட்டுங்க.",
-                    "ஒவ்வொரு க்ளிப்பும் ஓரத்துல இருந்து வெட்டுங்க.", "timeline_zoom", true));
+            s.add(new EditStep(Item.TRIM, "Ovvoru clip-um trim",
+                    "Ovvoru clip-oda rendu orathayum iluthu, thevai illaadha modhal-kadaisi paagutha vettunga.",
+                    "Ovvoru clip-um orathula irundhu vettunga.", "timeline_zoom", true));
         }
         if ("tight".equals(c.pace)) {
-            s.add(new EditStep(Item.TRIM, "நடுவுல தேவையில்லாததை நீக்கு",
-                    "playhead → Split → நடுப் பகுதியைத் தட்டி → Delete. கை மறையுற மாதிரி இருந்தா கொஞ்சம் அதிகமா விடுங்க.",
-                    "நடுவுல தேவையில்லாத பகுதியை split பண்ணி delete பண்ணுங்க.", "split", true));
+            s.add(new EditStep(Item.TRIM, "Naduvula thevai illaadhathu",
+                    "Playhead → Split → nadu paagutha thatti → Delete. Kai maraiyura maadhiri irundha konjam adhigama vidunga.",
+                    "Naduvula thevai illaadha paagutha split panni delete pannunga.", "split", true));
         }
         return s;
     }
 
     private static List<EditStep> jcut(Ctx c) {
         List<EditStep> s = new ArrayList<>();
-        s.add(new EditStep(Item.JCUT, "சவுண்ட் முன்னாடி வரட்டும்",
-                "இரண்டு க்ளிப் இடையில இடைவெளி இல்லாம இருக்கணும். அடுத்த க்ளிப்போட சவுண்டை 0.3-0.5s இடது பக்கம் இழுங்க (J-cut).",
-                "அடுத்த க்ளிப்போட சவுண்ட் கொஞ்சம் முன்னாடியே வரணும். அதை இடது பக்கம் இழுங்க.", "audio_extract", true));
-        s.add(new EditStep(Item.JCUT, "சவுண்ட் திரும்பாது பாருங்க",
-                "டபுள் சவுண்ட் கேட்டா: க்ளிப் → Volume → 0.",
-                "ஒரே சவுண்ட் ரெண்டு தடவை கேட்டா ஒரு க்ளிப்போட volume-ஐ சுன்னாக்குங்க.", "volume", true));
+        s.add(new EditStep(Item.JCUT, "Sound modhala varanum",
+                "Rendu clip naduvula gap irukakoodadhu. Adutha clip-oda sound-a 0.3-0.5s idathu pakkam ilunga (J-cut).",
+                "Adutha clip sound konjam modhala varanum. Adha idathu pakkam ilunga.", "audio_extract", true));
+        s.add(new EditStep(Item.JCUT, "Double sound varama paarunga",
+                "Double sound ketta: clip → Volume → 0.",
+                "Ore sound rendu thadava ketta, oru clip volume-a zero pannunga.", "volume", true));
         return s;
     }
 
     private static List<EditStep> speed(Ctx c) {
         List<EditStep> s = new ArrayList<>();
         String rate = "tight".equals(c.pace) ? "1.8x" : ("relaxed".equals(c.pace) ? "1.2x" : "1.5x");
-        s.add(new EditStep(Item.SPEED, "ஸ்பீடு " + rate,
-                "பேச்சு இல்லாத நகர்வுப் பகுதியில மட்டும்: clip → Speed → Curve → " + rate + ". பேச்சு இருக்குற இடத்துல ரேம் பண்ணாதீங்க.",
-                "பேச்சு இல்லாத இடத்துல மட்டும் ஸ்பீடு " + rate + " ஆக்குங்க.", "speed_curve", true));
-        s.add(new EditStep(Item.SPEED, "ஸ்மூத் ஸ்லோ மோ",
-                "ஸ்லோ மோ தட்டுத் தட்டுன்னு இருந்தா Smooth slow mo ஆன் பண்ணுங்க.",
-                "ஸ்லோ மோ தட்டுத் தட்டுன்னா smooth slow mo ஆன் பண்ணுங்க.", "smooth_slowmo", false));
+        s.add(new EditStep(Item.SPEED, "Speed " + rate,
+                "Pechu illaadha movement-la mattum: clip → Speed → Curve → " + rate + ". Pechu irukura idathula ramp pannaadhinga.",
+                "Pechu illaadha idathula mattum speed " + rate + " aakunga.", "speed_curve", true));
+        s.add(new EditStep(Item.SPEED, "Smooth slow mo",
+                "Slow mo thatti thattina Smooth slow mo on pannunga.",
+                "Slow mo thatti thattina smooth slow mo on pannunga.", "smooth_slowmo", false));
         return s;
     }
 
     private static List<EditStep> transition(Ctx c) {
         List<EditStep> s = new ArrayList<>();
-        s.add(new EditStep(Item.TRANSITION, "ஒரே டிரான்சிஷன்",
-                "இரண்டு க்ளிப் இடையில உள்ள சின்ன வெள்ளை சதுரத்தைத் தட்டி → Fade → 0.3s → ✓. Pro பேட்ஜ் இருக்குறதைத் தவிர்க்கணும்.",
-                "க்ளிப் இடையில ஒரே ஒரு டிரான்சிஷன் மட்டும் போடுங்க. Pro பேட்ஜ் இருந்தா வேண்டாம்.", "transition_square", true));
+        s.add(new EditStep(Item.TRANSITION, "Oru transition mattum",
+                "Rendu clip naduvula irukura chinna vella chathuratha thattunga → Fade → 0.3s → ✓. Pro badge irukaradha thavirkunga.",
+                "Clip naduvula oru transition mattum podunga. Pro badge irundha vendaam.", "transition_square", true));
         return s;
     }
 
@@ -185,70 +178,72 @@ public final class KnowledgeBase {
         List<EditStep> s = new ArrayList<>();
         String place;
         if ("top".equals(c.textStyle)) {
-            place = "மேல இரண்டு பங்குல, க்ளீனா இருக்குற இடத்துல";
+            place = "mela rendu paagula, clean-a irukura idathula";
         } else if ("centre".equals(c.textStyle)) {
-            place = "நடுவுல, க்ளீனா இருக்குற இடத்துல (முகத்துல படாம)";
+            place = "naduvula, clean-a irukura idathula (mugathula padaama)";
         } else {
-            place = "கீழ மூண்ல ஒரு பங்குல, க்ளீனா இருக்குற இடத்துல";
+            place = "keezha moonu-la oru paagula, clean-a irukura idathula";
         }
-        String anim = "pop".equals(c.textAnim) ? "Animation → In → Pop (சின்னதா பாப்)"
-                : ("fade".equals(c.textAnim) ? "Animation → In → Fade (மெதுவா வரும்)" : "Animation → In → Typewriter");
+        String anim = "pop".equals(c.textAnim) ? "Animation → In → Pop (chinna pop)"
+                : ("fade".equals(c.textAnim) ? "Animation → In → Fade (medhuva varum)" : "Animation → In → Typewriter");
         if (c.shop) {
-            s.add(new EditStep(Item.TEXT, "AN-NOOR எழுத்து",
-                    "Text → Add text → AN-NOOR (rose/pink) → சின்ன ஃபான்ட் → " + place + " → 3s → " + anim + ". மொபைல் நம்பர் போடக்கூடாது.",
-                    "AN-NOOR-ஐ ரோஸ் கலர்ல சின்னதா " + place + " போடுங்க. நம்பர் போட வேண்டாம்.",
+            s.add(new EditStep(Item.TEXT, "AN-NOOR ezhuthu",
+                    "Text → Add text → AN-NOOR (rose/pink) → chinna font → " + place + " → 3s → " + anim
+                            + ". Mobile number podakoodadhu.",
+                    "AN-NOOR-a rose colour-la chinna-a " + place + " podunga. Number poda vendaam.",
                     "text_add", false));
             s.add(new EditStep(Item.TEXT, "Mobile Service Point",
-                    "அடுத்த வரி: Mobile Service Point (blue), அதே இடத்துல சின்னதா.",
-                    "கீழ Mobile Service Point-ஐ நீல கலர்ல போடுங்க.", "text_type", true));
+                    "Adutha line: Mobile Service Point (blue), adhe idathula chinna-a.",
+                    "Keezha Mobile Service Point-a blue colour-la podunga.", "text_type", true));
         } else {
-            s.add(new EditStep(Item.TEXT, "சின்ன டெக்ஸ்ட்",
-                    "Text → Add text → சின்ன ஃபான்ட் → " + place + " → 3s → " + anim + ". முகம், கை, பொருள் மேல எழுத்து விழக்கூடாது.",
-                    "சின்ன எழுத்து, " + place + " மட்டும் போடுங்க. முகத்துல விழக்கூடாது.", "text_add", false));
+            s.add(new EditStep(Item.TEXT, "Chinna text",
+                    "Text → Add text → chinna font → " + place + " → 3s → " + anim
+                            + ". Mugam, kai, product mela ezhuthu vizhakoodadhu.",
+                    "Chinna ezhuthu, " + place + " mattum podunga. Mugathula vizhakoodadhu.", "text_add", false));
         }
         return s;
     }
 
     private static List<EditStep> captions(Ctx c) {
         List<EditStep> s = new ArrayList<>();
-        s.add(new EditStep(Item.CAPTIONS, "ஆட்டோ கேப்ஷன்",
-                "Text → Auto captions → Tamil → Generate → Edit captions (தப்பா வந்த வார்த்தைகளைச் சரி பண்ணுங்க) → Done.",
-                "ஆட்டோ கேப்ஷன் போட்டு, தப்பா வந்த வார்த்தைகளைச் சரி பண்ணுங்க.", "auto_captions", false));
-        s.add(new EditStep(Item.CAPTIONS, "கேப்ஷன் இடம்",
-                "கேப்ஷன் பிளாக்கை ஒரு தடவை மட்டும் நகர்த்துங்க; ஒவ்வொரு சீன்லயும் முகத்தோட சரி பாருங்க.",
-                "கேப்ஷன் முகத்துல விழாம பாருங்க.", null, true));
+        s.add(new EditStep(Item.CAPTIONS, "Auto caption",
+                "Text → Auto captions → Tamil → Generate → Edit captions (thappa vandha vaarthaiya sari pannunga) → Done.",
+                "Auto caption pottu, thappa vandha vaarthaiya sari pannunga.", "auto_captions", false));
+        s.add(new EditStep(Item.CAPTIONS, "Caption idam",
+                "Caption block-a oru thadava mattum nagarthunga; ovvoru scene-layum mugathoda sari paarunga.",
+                "Caption mugathula vizhaama paarunga.", null, true));
         return s;
     }
 
     private static List<EditStep> sfx(Ctx c) {
         List<EditStep> s = new ArrayList<>();
         double at = c.targetSeconds * 0.3;
-        s.add(new EditStep(Item.SFX, "ஒரு சவுண்ட், சரியான இடத்துல",
-                "playhead-ஐ " + ts(at) + "-ல வையுங்க → Audio → Sounds → whoosh → + → அதன் peak-ஐ அந்த நகர்வுல வையுங்க → Volume 40%.",
-                ts(at) + "-ல ஒரு whoosh சவுண்ட் போடுங்க, 40% volume.", "audio_sounds", true));
+        s.add(new EditStep(Item.SFX, "Oru sound, sariyaana idathula",
+                "Playhead-a " + ts(at) + "-la vaiyunga → Audio → Sounds → whoosh → + → adhoda peak-a andha movement-la vaiyunga → Volume 40%.",
+                ts(at) + "-la oru whoosh sound podunga, 40% volume.", "audio_sounds", true));
         if ("bold".equals(c.sound)) {
             double hit = c.targetSeconds * 0.65;
-            s.add(new EditStep(Item.SFX, "ஒரு இம்பாக்ட்",
-                    ts(hit) + "-ல (டெக்ஸ்ட் பாப் அல்லது பார்ட் க்ளிக்) ஒரு hit → Volume 60%. ரொம்ப சத்தமா இருந்தா குறைக்கணும்.",
-                    ts(hit) + "-ல ஒரு இம்பாக்ட் சவுண்ட், 60%.", "audio_sounds", true));
+            s.add(new EditStep(Item.SFX, "Oru impact",
+                    ts(hit) + "-la (text pop illa part click) oru hit → Volume 60%. Romba sathama irundha kuraikunga.",
+                    ts(hit) + "-la oru impact sound, 60%.", "audio_sounds", true));
         }
-        s.add(new EditStep(Item.SFX, "சவுண்ட் நீளத்தை ட்ரிம்",
-                "சவுண்ட் க்ளிப்பின் வால் பகுதியை இழுத்து, அந்த நகர்வுக்கு அப்புறம் ஓடாம வெட்டுங்க.",
-                "சவுண்ட் அந்த நகர்வுக்கு அப்புறம் ஓடாம வெட்டுங்க.", null, true));
+        s.add(new EditStep(Item.SFX, "Sound-a trim pannunga",
+                "Sound clip-oda vaal paagutha iluthu, andha movement-ku aprama odaama vettunga.",
+                "Sound andha movement-ku aprama odaama vettunga.", null, true));
         return s;
     }
 
     private static List<EditStep> music(Ctx c) {
         List<EditStep> s = new ArrayList<>();
-        String track = "soft".equals(c.musicStyle) ? "மெதுவான இன்ஸ்ட்ருமெண்டல்"
-                : ("lofi".equals(c.musicStyle) ? "லோஃபை / சில் ட்ராக்" : "லேசான பீட் உள்ள ட்ராக்");
-        s.add(new EditStep(Item.MUSIC, "பேக்ரவுண்ட் மியூசிக்",
-                "Audio → Sounds (அல்லது From device) → " + track + " தேர்ந்தெடுத்து + → ரெண்டாவது ஆடியோ ட்ராக்கா வரும்.",
-                "பேக்ரவுண்ட் மியூசிக் போடுங்க. சைலன்ட்டா விடக்கூடாது.", "audio_sounds", true));
+        String track = "soft".equals(c.musicStyle) ? "medhuvaana instrumental"
+                : ("lofi".equals(c.musicStyle) ? "lofi / chill track" : "light beat irukura track");
+        s.add(new EditStep(Item.MUSIC, "Background music",
+                "Audio → Sounds (illa From device) → " + track + " therndheduthu + → rendaavathu audio track-a varum.",
+                "Background music podunga. Silent-a vida koodadhu.", "audio_sounds", true));
         String level = "bold".equals(c.sound) ? "20-25%" : "15-18%";
-        s.add(new EditStep(Item.MUSIC, "வாய்ஸ் கீழ மியூசிக்",
-                "Audio ducking இருந்தா: 6-12 dB. இல்லைனா Volume " + level + " + keyframes. பேச்சு முடிஞ்சதும் மியூசிக் மெதுவா மேல வரணும்.",
-                "பேச்சு நேரத்துல மியூசிக் " + level + " ஆ குறையணும்.", "volume", true));
+        s.add(new EditStep(Item.MUSIC, "Voice keezha music",
+                "Audio ducking irundha: 6-12 dB. Illaina Volume " + level + " + keyframes. Pechu mudinjadhukku apram music medhuva mela varanum.",
+                "Pechu nerathula music " + level + " a kuraiyanum.", "volume", true));
         return s;
     }
 
@@ -256,78 +251,78 @@ public final class KnowledgeBase {
         List<EditStep> s = new ArrayList<>();
         String look;
         if ("warm".equals(c.colour)) {
-            look = "Temperature +3 (கொஞ்சம் வெதுவெதுப்பா)";
+            look = "Temperature +3 (konjam vethuvethuppa)";
         } else if ("cool".equals(c.colour)) {
-            look = "Temperature -5 (கூல் டோன்)";
+            look = "Temperature -5 (cool tone)";
         } else {
-            look = "Temperature -2 (ஷாப் மஞ்சள் வெளிச்சம் போகணும்)";
+            look = "Temperature -2 (shop manjal velicham poganum)";
         }
-        s.add(new EditStep(Item.COLOUR, "கலர் கரெக்ஷன்",
+        s.add(new EditStep(Item.COLOUR, "Colour correction",
                 "clip → Adjust → Brightness +3 → Contrast +5 → " + look + " → Saturation +4 → Sharpen +8 → Apply to all.",
-                "க்ளிப்பை அட்ஜஸ்ட் பண்ணி பிரைட்னஸ், கான்ட்ராஸ்ட், கலர், ஷார்பன் கொஞ்சம் ஏத்துங்க.", "adjust", true));
-        s.add(new EditStep(Item.COLOUR, "ஷார்பன் அளவு",
-                "ஷார்பன் அதிகமா இருந்தா முடி, எழுத்து ஓரத்துல வெள்ளை ரேகை வரும் - அப்படி வந்தா குறைக்கணும். ஃபோகஸ் தப்பான க்ளிப்பை ஷார்பன் சரி பண்ணாது.",
-                "ஷார்பன் ரொம்ப ஏத்தாதீங்க. ஃபோகஸ் தப்பா இருந்தா அது சரியாகாது.", null, true));
+                "Clip-a adjust panni brightness, contrast, colour, sharpen konjam ethunga.", "adjust", true));
+        s.add(new EditStep(Item.COLOUR, "Sharpen alavu",
+                "Sharpen adhigama irundha mudhi, ezhuthu orathula vella rekai varum - apdi vandha kuraikunga. Focus thappana clip-a sharpen sari pannaadhu.",
+                "Sharpen romba ethaadhinga. Focus thappa irundha adhu sariyaagaadhu.", null, true));
         return s;
     }
 
     private static List<EditStep> export(Ctx c) {
         List<EditStep> s = new ArrayList<>();
         int fps = c.fps >= 50 ? 60 : 30;
-        s.add(new EditStep(Item.EXPORT, "எக்ஸ்போர்ட் செட்டிங்ஸ்",
-                "Export → resolution லேபலைத் தட்டி → 1080p → " + fps + " fps → Bitrate Higher → MP4 / H.264.",
-                "எக்ஸ்போர்ட்ல 1080p, " + fps + " எஃப்எஸ், பிட்ரேட் Higher, H.264.", "export_open", false));
-        s.add(new EditStep(Item.EXPORT, "எக்ஸ்போர்ட் முன் செக்",
-                "9:16 ஆ இருக்கா, முகமும் எழுத்தும் வெட்டலையா பாருங்க. எக்ஸ்போர்ட் ஆனதும் போன்ல ஒரு தடவை ப்ளே பண்ணி பாருங்க.",
-                "எக்ஸ்போர்ட் ஆனதும் ஒரு தடவை பாருங்க.", "export_start", false));
+        s.add(new EditStep(Item.EXPORT, "Export settings",
+                "Export → resolution label-a thatti → 1080p → " + fps + " fps → Bitrate Higher → MP4 / H.264.",
+                "Export-la 1080p, " + fps + " fps, bitrate Higher, H.264.", "export_open", false));
+        s.add(new EditStep(Item.EXPORT, "Export-ku munnaadi check",
+                "9:16-a irukka, mugamum ezhuthum vettalaiya paarunga. Export aanadhum phone-la oru thadava play panni paarunga.",
+                "Export aanadhum oru thadava paarunga.", "export_start", false));
         return s;
     }
 
     private static List<EditStep> keyframe(Ctx c) {
         List<EditStep> s = new ArrayList<>();
-        String move = "pan".equals(c.zoom) ? "படத்தை இழுத்து நகர்த்துங்க (pan)" : "இரு விரலால ஜூம் பண்ணுங்க (push-in 1.2x)";
-        s.add(new EditStep(Item.KEYFRAME, "கீஃப்ரேம் ஜூம்",
-                "clip select → playhead முதல் இடத்துல diamond (+) → இறுதி இடத்துல diamond → அங்க " + move + ".",
-                "ஜூம் வேணும்னா ரெண்டு கீஃப்ரேம் வைச்சு " + move + ".", "keyframe_diamond", true));
+        String move = "pan".equals(c.zoom) ? "padatha iluthu nagarthunga (pan)" : "rendu viralala zoom pannunga (push-in 1.2x)";
+        s.add(new EditStep(Item.KEYFRAME, "Keyframe zoom",
+                "clip select → playhead modhal idathula diamond (+) → kadaisi idathula diamond → anga " + move + ".",
+                "Zoom venumna rendu keyframe vaithu " + move + ".", "keyframe_diamond", true));
         return s;
     }
 
     private static List<EditStep> blurBg(Ctx c) {
         List<EditStep> s = new ArrayList<>();
-        s.add(new EditStep(Item.BLUR_BG, "பின்னணி ப்ளர் - base",
-                "Effects → Video effects → Blur → அடிப்படை க்ளிப் முழுவதும் அப்ளை.",
-                "பின்னணி ப்ளர் பண்ண, முதல்ல பேஸ் க்ளிப்புல blur எஃபெக்ட் போடுங்க.", "effects_blur", true));
-        s.add(new EditStep(Item.BLUR_BG, "மேல ஒரு க்ளிப்",
-                "Overlay → Add overlay → அதே க்ளிப் → அதே தொடக்கம், crop, scale, duration.",
-                "அதே க்ளிப்பை ஓவர்லேயா மேல போடுங்க.", "overlay_add", true));
-        s.add(new EditStep(Item.BLUR_BG, "நீங்க ஷார்ப், ஷாப் ப்ளர்",
-                "overlay select → Remove BG → ஒரு நகர்வுல ஓரத்தைச் செக் பண்ணுங்க → ஒரு க்ளிப்போட சவுண்டை மியூட் பண்ணுங்க.",
-                "ஓவர்லேல Remove BG போடுங்க. நீங்க ஷார்ப்பா, ஷாப் ப்ளரா இருக்கும்.", "remove_bg", true));
+        s.add(new EditStep(Item.BLUR_BG, "Background blur - base",
+                "Effects → Video effects → Blur → adippadai clip muzhuvathum apply.",
+                "Background blur panna, modhalla base clip-la blur effect podunga.", "effects_blur", true));
+        s.add(new EditStep(Item.BLUR_BG, "Mela oru clip",
+                "Overlay → Add overlay → adhe clip → adhe thodakkam, crop, scale, duration.",
+                "Adhe clip-a overlay-a mela podunga.", "overlay_add", true));
+        s.add(new EditStep(Item.BLUR_BG, "Neenga sharp, shop blur",
+                "overlay select → Remove BG → oru movement-la oratha check pannunga → oru clip sound-a mute pannunga.",
+                "Overlay-la Remove BG podunga. Neenga sharp-a, shop blur-a irukum.", "remove_bg", true));
         return s;
     }
 
     private static List<EditStep> overlay(Ctx c) {
         List<EditStep> s = new ArrayList<>();
-        s.add(new EditStep(Item.OVERLAY, "ஓவர்லே போட்டோ",
-                "timeline காலி இடத்தைத் தட்டி → Overlay → Add overlay → போட்டோ/க்ளிப் → Add.",
-                "போட்டோவை ஓவர்லேயா போடுங்க.", "overlay_add", true));
-        s.add(new EditStep(Item.OVERLAY, "சின்னதா, முகம் தவிர",
-                "ப்ரிவியூல இரு விரலால சின்னதா ஆக்கி, முகத்துக்கு பக்கத்துல தவிர்த்து வையுங்க; நேரத்தைச் சரி பண்ணுங்க.",
-                "சின்னதா, முகத்துல விழாம வையுங்க.", null, true));
+        s.add(new EditStep(Item.OVERLAY, "Overlay photo",
+                "timeline kaali idatha thatti → Overlay → Add overlay → photo/clip → Add.",
+                "Photo-a overlay-a podunga.", "overlay_add", true));
+        s.add(new EditStep(Item.OVERLAY, "Chinna-a, mugam thavira",
+                "Preview-la rendu viralala chinna-a aaki, mugathukku pakkathula thavirttu vaiyunga; neratha sari pannunga.",
+                "Chinna-a, mugathula vizhaama vaiyunga.", null, true));
         return s;
     }
 
     private static List<EditStep> magnifier(Ctx c) {
         List<EditStep> s = new ArrayList<>();
-        s.add(new EditStep(Item.MAGNIFIER, "வட்ட ஜூம் - ஓவர்லே",
-                "Overlay → Add overlay → அதே க்ளிப் → base-க்கு align → 1.5-2x பெரிசாக்குங்க.",
-                "வட்ட ஜூம் வேணும்னா, அதே க்ளிப்பை ஓவர்லேயா போட்டு பெரிசாக்குங்க.", "overlay_add", true));
+        s.add(new EditStep(Item.MAGNIFIER, "Circle zoom - overlay",
+                "Overlay → Add overlay → adhe clip → base-ku align → 1.5-2x perisakunga.",
+                "Circle zoom venumna, adhe clip-a overlay-a pottu perisakunga.", "overlay_add", true));
         s.add(new EditStep(Item.MAGNIFIER, "Circle mask + feather",
-                "Mask → Circle → வட்டத்தை அந்த இடத்துல வையுங்க → கொஞ்சம் Feather.",
-                "மாஸ்க்ல Circle போட்டு, அந்த இடத்துல வையுங்க.", "mask_circle", true));
-        s.add(new EditStep(Item.MAGNIFIER, "லென்ஸ் நகரணும்",
-                "mask position + overlay position ரெண்டையும் சேர்த்து keyframe பண்ணுங்க → overlay சவுண்டை மியூட்.",
-                "லென்ஸ் அந்த இடத்தோட நகரணும். ஓவர்லே சவுண்டை மியூட் பண்ணுங்க.", "keyframe_diamond", true));
+                "Mask → Circle → vattatha andha idathula vaiyunga → konjam Feather.",
+                "Mask-la Circle pottu, andha idathula vaiyunga.", "mask_circle", true));
+        s.add(new EditStep(Item.MAGNIFIER, "Lens nagaranum",
+                "mask position + overlay position rendayum serthu keyframe pannunga → overlay sound-a mute.",
+                "Lens andha idathoda nagaranum. Overlay sound-a mute pannunga.", "keyframe_diamond", true));
         return s;
     }
 }

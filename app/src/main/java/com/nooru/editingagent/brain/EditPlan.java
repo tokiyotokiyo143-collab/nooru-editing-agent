@@ -35,26 +35,26 @@ public final class EditPlan {
 
     public String renderForChat() {
         StringBuilder b = new StringBuilder();
-        b.append("ஐடியா ").append(index).append(": ").append(title).append('\n');
+        b.append("Idea ").append(index).append(": ").append(title).append('\n');
         b.append(summary).append('\n');
-        b.append("மொத்தம் சுமாரா ").append(estimatedSeconds).append(" செகண்ட்\n\n");
+        b.append("Mothama sumara ").append(estimatedSeconds).append(" seconds\n\n");
         int n = 1;
         for (EditStep s : steps) {
             b.append(s.render(n++)).append('\n');
         }
-        b.append("\nஇது சரின்னா \"ok\" சொல்லுங்க, நான் CapCut-ல செய்ய ஆரம்பிக்கிறேன். வேற ஐடியா வேணும்னா \"another\" சொல்லுங்க.");
+        b.append("\nIdhu sari-nu sollunga (\"ok\"), naan CapCut-la pannu aarambikiren. Vera idea venumna \"another\" sollunga.");
         return b.toString();
     }
 
     public String renderForSpeech() {
         StringBuilder b = new StringBuilder();
-        b.append("ஐடியா ").append(index).append(". ").append(title).append(". ");
+        b.append("Idea ").append(index).append(". ").append(title).append(". ");
         b.append(summary).append(". ");
         int n = 1;
         for (EditStep s : steps) {
             b.append(n++).append(". ").append(s.spoken).append(". ");
         }
-        b.append("இது சரின்னா சொல்லுங்க.");
+        b.append("Idhu sari-nu sollunga.");
         return b.toString();
     }
 
@@ -68,8 +68,8 @@ public final class EditPlan {
         if (kept.isEmpty()) {
             return this;
         }
-        String t = title + " (சுருக்கம்)";
-        return new EditPlan(index, t, "நீங்க சொன்ன வேலைகள் மட்டும்: " + describe(keep), kept, estimatedSeconds);
+        String t = title + " (sirukkam)";
+        return new EditPlan(index, t, "Neenga sonna velai mattum: " + describe(keep), kept, estimatedSeconds);
     }
 
     public static String describe(EnumSet<Item> items) {
@@ -78,12 +78,12 @@ public final class EditPlan {
             if (b.length() > 0) {
                 b.append(", ");
             }
-            b.append(i.tamil);
+            b.append(i.tanglish);
         }
         return b.toString();
     }
 
     public String stepCountLine() {
-        return String.format(Locale.US, "%d படிகள்", steps.size());
+        return String.format(Locale.US, "%d steps", steps.size());
     }
 }

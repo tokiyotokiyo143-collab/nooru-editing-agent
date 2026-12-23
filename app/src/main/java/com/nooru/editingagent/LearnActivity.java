@@ -34,13 +34,13 @@ public class LearnActivity extends Activity {
         root.setPadding(dp(16), dp(18), dp(16), dp(18));
 
         TextView title = new TextView(this);
-        title.setText("கற்றுக்கொள்");
+        title.setText("Katrokkom");
         title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 24);
         title.setTextColor(Color.parseColor("#111111"));
         root.addView(title);
 
         TextView sub = new TextView(this);
-        sub.setText("கோர்ஸ் மாட்யூல்களும், இப்போ தயாரா இருக்கிற CapCut பாடங்களும். படிகள் இருக்கிற பாடத்தைத் தட்டுங்க.");
+        sub.setText("Course modules-um, ippo ready-a irukura CapCut lessons-um. Steps irukura lesson-a thattunga.");
         sub.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
         sub.setPadding(0, dp(6), 0, dp(12));
         root.addView(sub);
@@ -67,7 +67,7 @@ public class LearnActivity extends Activity {
                 JSONArray lessons = mod.optJSONArray("lessons");
                 if (lessons == null || lessons.length() == 0) {
                     TextView soon = new TextView(this);
-                    soon.setText("பாடங்களோட படிகள் இன்னும் வரல - வந்ததும் இங்க தானா வரும்.");
+                    soon.setText("Indha lessons-oda steps innum varala - vandhadhum inga thaana varum.");
                     soon.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
                     soon.setPadding(0, 0, 0, dp(6));
                     list.addView(soon);
@@ -87,13 +87,13 @@ public class LearnActivity extends Activity {
             }
         } catch (Exception e) {
             TextView err = new TextView(this);
-            err.setText("பாடத்தைப் படிக்க முடியல: " + e.getMessage());
+            err.setText("Lesson-a padikka mudiyala: " + e.getMessage());
             list.addView(err);
         }
 
         Button back = new Button(this);
         back.setAllCaps(false);
-        back.setText("சாட்டுக்கு திரும்பு");
+        back.setText("Chat-ku thirumbu");
         back.setOnClickListener(v -> finish());
         root.addView(back);
 
@@ -103,7 +103,7 @@ public class LearnActivity extends Activity {
     private void showLesson(String title, JSONArray steps) {
         StringBuilder b = new StringBuilder();
         if (steps == null || steps.length() == 0) {
-            b.append("இந்த பாடத்தோட படிகள் இன்னும் வரல.");
+            b.append("Indha lesson-oda steps innum varala.");
         } else {
             for (int i = 0; i < steps.length(); i++) {
                 b.append(i + 1).append(". ").append(steps.optString(i)).append('\n');
@@ -112,7 +112,7 @@ public class LearnActivity extends Activity {
         new AlertDialog.Builder(this)
                 .setTitle(title)
                 .setMessage(b.toString())
-                .setPositiveButton("சரி", null)
+                .setPositiveButton("Sari", null)
                 .show();
     }
 

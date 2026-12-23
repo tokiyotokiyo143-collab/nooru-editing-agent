@@ -25,10 +25,12 @@ public final class Speaker {
             if (status != TextToSpeech.SUCCESS || tts == null) {
                 return;
             }
-            Locale ta = new Locale("ta", "IN");
-            int res = tts.setLanguage(ta);
-            tamil = res != TextToSpeech.LANG_MISSING_DATA && res != TextToSpeech.LANG_NOT_SUPPORTED;
-            if (!tamil) {
+            // The replies are Tanglish (Tamil in English letters), so an Indian English voice reads them
+            // the way he talks. A Tamil voice would try to read Latin letters and stumble.
+            Locale in = new Locale("en", "IN");
+            int res = tts.setLanguage(in);
+            tamil = false;
+            if (res == TextToSpeech.LANG_MISSING_DATA || res == TextToSpeech.LANG_NOT_SUPPORTED) {
                 tts.setLanguage(Locale.ENGLISH);
             }
             tts.setSpeechRate(0.98f);
@@ -65,6 +67,8 @@ public final class Speaker {
     public boolean hasTamil() {
         return tamil;
     }
+
+    /** Kept for the day a Tamil-script reply is needed. */
 
     public void speak(String text, Done done) {
         if (text == null || text.trim().isEmpty()) {

@@ -30,7 +30,7 @@ public final class Bridge {
             send.putExtra(Intent.EXTRA_SUBJECT, "Nooru brief");
         }
         send.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-        Intent chooser = Intent.createChooser(send, "Instinct-க்கு அனுப்பு");
+        Intent chooser = Intent.createChooser(send, "Instinct-ku anuppu");
         chooser.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
         try {
             a.startActivity(chooser);

@@ -94,7 +94,7 @@ public class CapCutAccessibilityService extends AccessibilityService {
         if (instance != null) {
             instance.teachKey = null;
             instance.hideHighlight();
-            instance.say(why == null ? "நிறுத்திட்டேன்." : why);
+            instance.say(why == null ? "Niruthitten." : why);
         }
     }
 
@@ -103,7 +103,7 @@ public class CapCutAccessibilityService extends AccessibilityService {
         super.onServiceConnected();
         instance = this;
         windowManager = (WindowManager) getSystemService(Context.WINDOW_SERVICE);
-        say("Nooru தயார். CapCut-ல ப்ராஜெக்ட்டைத் திறந்து வையுங்க.");
+        say("Nooru ready. CapCut-la project-a thirandhu vaiyunga.");
     }
 
     @Override
@@ -115,7 +115,7 @@ public class CapCutAccessibilityService extends AccessibilityService {
 
     @Override
     public void onInterrupt() {
-        stopPlan("சர்வீஸ் நின்னுட்டது.");
+        stopPlan("Service ninnuduthu.");
     }
 
     @Override
@@ -127,7 +127,7 @@ public class CapCutAccessibilityService extends AccessibilityService {
             String label = labelOf(event);
             if (label != null && !label.isEmpty()) {
                 new Store(this).putLabel(teachKey, label);
-                say("சரி, '" + label + "'-ஐ கத்துக்கிட்டேன். அதை இனிமே நானே தட்டுவேன்.");
+                say("Sari, '" + label + "'-a kathukitten. Adha inime naane tattuven.");
                 teachKey = null;
                 handler.postDelayed(this::runCurrentStep, 900);
             }
@@ -159,12 +159,12 @@ public class CapCutAccessibilityService extends AccessibilityService {
         }
         if (stepIndex >= PLAN.size()) {
             running = false;
-            showPanel("முடிஞ்சது", "எல்லா படியும் முடிஞ்சது. எக்ஸ்போர்ட் ஆனதும் ஒரு தடவை பாருங்க.", false);
-            say("எல்லா படியும் முடிஞ்சது.");
+            showPanel("Mudinjadhu", "Ella step-um mudinjadhu. Export aanadhum oru thadava paarunga.", false);
+            say("Ella step-um mudinjadhu.");
             return;
         }
         EditStep step = PLAN.get(stepIndex);
-        showPanel("படி " + (stepIndex + 1) + "/" + PLAN.size() + " · " + step.title, step.detail,
+        showPanel("Step " + (stepIndex + 1) + "/" + PLAN.size() + " · " + step.title, step.detail,
                 step.guided || step.actionKey == null);
 
         if (step.actionKey == null || step.guided) {
@@ -174,9 +174,9 @@ public class CapCutAccessibilityService extends AccessibilityService {
         AccessibilityNodeInfo node = findNode(LabelMap.labelsFor(step.actionKey));
         if (node == null) {
             teachKey = step.actionKey;
-            showPanel("பட்டன் கிடைக்கல", "'" + LabelMap.titleFor(step.actionKey)
-                    + "' கிடைக்கல. CapCut-ல அந்த பட்டனை ஒரு தடவை தட்டிக் காட்டுங்க - நான் கத்துக்கிறேன்.", false);
-            say("'" + LabelMap.titleFor(step.actionKey) + "' பட்டன் கிடைக்கல. தட்டிக் காட்டுங்க.");
+            showPanel("Button kidaikkala", "'" + LabelMap.titleFor(step.actionKey)
+                    + "' kidaikkala. CapCut-la andha button-a oru thadava thatti kaattunga - naan kathukiren.", false);
+            say("'" + LabelMap.titleFor(step.actionKey) + "' button kidaikkala. Tatti kaattunga.");
             return;
         }
         lastScreenHash = screenHash();
@@ -189,9 +189,9 @@ public class CapCutAccessibilityService extends AccessibilityService {
             handler.postDelayed(() -> {
                 hideHighlight();
                 if (lastScreenHash.equals(screenHash())) {
-                    say("'" + LabelMap.titleFor(step.actionKey) + "'-ஐ தட்டினேன், ஆனா திரை மாறல. நிறுத்திட்டேன்.");
+                    say("'" + LabelMap.titleFor(step.actionKey) + "'-a tattinen, aana screen maarala. Niruthitten.");
                     running = false;
-                    showPanel("நிறுத்திட்டேன்", "திரை மாறல. நீங்க ஒரு தடவை பாத்து சொல்லுங்க.", false);
+                    showPanel("Niruthitten", "Screen maarala. Neenga oru thadava paathu sollunga.", false);
                     return;
                 }
                 if ("export_open".equals(step.actionKey)) {
@@ -207,7 +207,7 @@ public class CapCutAccessibilityService extends AccessibilityService {
     private void verifyExportPanel() {
         AccessibilityNodeInfo root = getRootInActiveWindow();
         if (root == null) {
-            say("எக்ஸ்போர்ட் பேனலைப் படிக்க முடியல - நீங்க ஒரு தடவை பாத்து சொல்லுங்க.");
+            say("Export panel-a padikka mudiyala - neenga oru thadava paathu sollunga.");
             return;
         }
         StringBuilder b = new StringBuilder();
@@ -218,14 +218,14 @@ public class CapCutAccessibilityService extends AccessibilityService {
         boolean bitrate = text.contains("Higher") || text.contains("Recommended");
         boolean codec = text.contains("264") || text.toLowerCase(Locale.ROOT).contains("h264");
         if (full && fps && bitrate) {
-            say("எக்ஸ்போர்ட் செட்டிங்ஸ் சரியா இருக்கு: 1080p, " + (text.contains("60") ? "60" : "30")
+            say("Export settings sariya irukku: 1080p, " + (text.contains("60") ? "60" : "30")
                     + " fps, " + (text.contains("Higher") ? "Higher" : "Recommended")
                     + (codec ? ", H.264" : "") + ".");
         } else {
-            say("எக்ஸ்போர்ட் பேனல்ல இதைப் பார்த்தேன்: " + (full ? "1080p உண்டு" : "1080p காணல")
-                    + ", " + (fps ? "fps உண்டு" : "fps காணல")
-                    + ", " + (bitrate ? "bitrate உண்டு" : "bitrate காணல")
-                    + ". இல்லாததை நீங்க செட் பண்ணுங்க.");
+            say("Export panel-la idha paathen: " + (full ? "1080p irukku" : "1080p kaanala")
+                    + ", " + (fps ? "fps irukku" : "fps kaanala")
+                    + ", " + (bitrate ? "bitrate irukku" : "bitrate kaanala")
+                    + ". Illaadhadha neenga set pannunga.");
         }
     }
 
@@ -364,15 +364,15 @@ public class CapCutAccessibilityService extends AccessibilityService {
             LinearLayout buttons = new LinearLayout(this);
             buttons.setOrientation(LinearLayout.HORIZONTAL);
             panelDone = new Button(this);
-            panelDone.setText("முடிஞ்சது");
+            panelDone.setText("Mudinjadhu");
             panelDone.setAllCaps(false);
             panelDone.setOnClickListener(v -> onDonePressed());
             buttons.addView(panelDone);
 
             panelStop = new Button(this);
-            panelStop.setText("நிறுத்து");
+            panelStop.setText("Niruthu");
             panelStop.setAllCaps(false);
-            panelStop.setOnClickListener(v -> stopPlan("நிறுத்திட்டேன்."));
+            panelStop.setOnClickListener(v -> stopPlan("Niruthitten."));
             buttons.addView(panelStop);
             panel.addView(buttons);
 

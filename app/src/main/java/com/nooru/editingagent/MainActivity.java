@@ -130,7 +130,7 @@ public class MainActivity extends Activity
 
         Button learn = new Button(this);
         learn.setAllCaps(false);
-        learn.setText("கற்று");
+        learn.setText("Katro");
         learn.setOnClickListener(v -> LearnActivity.open(this));
         topRow.addView(learn, new LinearLayout.LayoutParams(dp(78), dp(44)));
         root.addView(topRow);
@@ -158,7 +158,7 @@ public class MainActivity extends Activity
         bar.addView(plus, new LinearLayout.LayoutParams(dp(52), dp(48)));
 
         input = new EditText(this);
-        input.setHint("என்ன வேணும் சொல்லுங்க…");
+        input.setHint("Enna venum sollunga…");
         input.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE);
         input.setMaxLines(3);
         bar.addView(input, new LinearLayout.LayoutParams(0,
@@ -204,7 +204,7 @@ public class MainActivity extends Activity
         box.addView(title);
 
         TextView sub = new TextView(this);
-        sub.setText("உங்க Gmail-ஐ தேர்ந்தெடுங்க. இது உங்க போன்ல மட்டும் சேமிக்கும், எங்கயும் அனுப்பாது.");
+        sub.setText("Unga Gmail-a therndhedunga. Idhu unga phone-la mattum save aagum, engayum anuppaadhu.");
         sub.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
         sub.setPadding(0, dp(10), 0, dp(20));
         box.addView(sub);
@@ -223,13 +223,13 @@ public class MainActivity extends Activity
         }
         if (accounts.length == 0) {
             TextView none = new TextView(this);
-            none.setText("போன்ல Google அக்கவுண்ட் இல்ல. கீழே 'தொடர்' தட்டி உள்ளே போங்க.");
+            none.setText("Phone-la Google account illa. Keezha 'Continue' thatti ulla ponga.");
             none.setPadding(0, dp(8), 0, dp(12));
             box.addView(none);
         }
         Button skip = new Button(this);
         skip.setAllCaps(false);
-        skip.setText("Google இல்லாமல் தொடர்");
+        skip.setText("Google illama continue");
         skip.setOnClickListener(v -> {
             store.setAccount("offline");
             showChat();
@@ -247,8 +247,8 @@ public class MainActivity extends Activity
             chatView.add(m);
         }
         if (store.messages().isEmpty()) {
-            appSay("வணக்கம். நான் நூறு. நாலு க்ளிப் வரை அனுப்புங்க (+ பட்டன்), அப்புறம் என்ன எடிட் வேணும்னு சொல்லுங்க. "
-                    + "நான் ஒரு ஐடியா கொடுப்பேன் - சரின்னா நான் CapCut-ல ஒவ்வொரு தட்டாவே செய்வேன்.");
+            appSay("Vanakkam. Naan Nooru. Naalu clip varaikum anuppunga (+ button), apram enna edit venum-nu sollunga. "
+                    + "Naan oru idea kuduppen - sari-nu sonna, naan CapCut-la ovvoru thattavaa pannuven.");
         }
     }
 
@@ -257,7 +257,7 @@ public class MainActivity extends Activity
             return;
         }
         boolean driver = CapCutAccessibilityService.get() != null;
-        header.setText("நூறு · " + (store.account().isEmpty() ? "" : store.account())
+        header.setText("Nooru · " + (store.account().isEmpty() ? "" : store.account())
                 + " · " + (driver ? "CapCut driver ON" : "CapCut driver OFF")
                 + " · clips " + clips.size() + "/4");
         header.setOnLongClickListener(v -> {
@@ -292,7 +292,7 @@ public class MainActivity extends Activity
             return;
         }
         addMsg(new Store.Msg(Store.Msg.FROM_INSTINCT, shared.trim()));
-        appSay("Instinct-ல இருந்து வந்தது இதோ. இதை வெச்சு வேலை செய்யணும்னா \"ok\" சொல்லுங்க.");
+        appSay("Instinct-la irundhu vandhadhu idho. Idha vechu velai pannanumna \"ok\" sollunga.");
         handle(shared);
     }
 
@@ -342,7 +342,7 @@ public class MainActivity extends Activity
 
     private void showPlan(EditPlan plan, boolean narrowed) {
         if (!plan.items.isEmpty()) {
-            appSay((narrowed ? "இந்த ஐடியால இதெல்லாம் மட்டும்: " : "") + plan.title);
+            appSay((narrowed ? "Indha idea-la idhu mattum: " : "") + plan.title);
         }
         Store.Msg m = new Store.Msg(Store.Msg.FROM_APP, plan.renderForChat());
         m.isPlan = true;
@@ -352,17 +352,17 @@ public class MainActivity extends Activity
 
     private void startRun() {
         if (currentPlan == null) {
-            appSay("முதல்ல ஒரு ஐடியா கொடுக்கணும்.");
+            appSay("Modhalla oru idea venum.");
             return;
         }
         if (CapCutAccessibilityService.get() == null) {
-            appSay("CapCut driver ஆஃப்-ல இருக்கு. மேல உள்ள தலைப்பைத் தட்டி ஆன் பண்ணுங்க, அப்புறம் \"செய்\" சொல்லுங்க.");
+            appSay("CapCut driver off-la irukku. Mela irukura title-a thatti on pannunga, apram \"Sei\" sollunga.");
             openDriverSettings();
             return;
         }
         List<EditStep> steps = new ArrayList<>(currentPlan.steps);
         CapCutAccessibilityService.startPlan(steps);
-        appSay("சரி, ஆரம்பிக்கிறேன். CapCut-ஐ முன்னாடி வையுங்க. ஒவ்வொரு தட்டையும் நீங்க பாக்கலாம். நிறுத்தணும்னா \"நிறுத்து\" தட்டுங்க.");
+        appSay("Sari, aarambikiren. CapCut-a munnaadi vaiyunga. Ovvoru thattayum neenga paakalaam. Niruttha \"Niruthu\" thattunga.");
     }
 
     // ---------------- chat buttons ----------------
@@ -389,7 +389,7 @@ public class MainActivity extends Activity
         String brief = Bridge.briefFor(currentPlan.renderForChat(), clips.size(), names);
         boolean ok = Bridge.shareBrief(this, brief, clipUris);
         if (!ok) {
-            appSay("ஷேர் மெனு திறக்கல. மெசேஜை காப்பி பண்ணி அனுப்புங்க.");
+            appSay("Share menu thirakkala. Message-a copy panni anuppunga.");
         }
     }
 
@@ -404,7 +404,7 @@ public class MainActivity extends Activity
             player.prepare();
             player.start();
         } catch (Exception e) {
-            Toast.makeText(this, "இந்த வாய்ஸ் நோட் ப்ளே ஆகல", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Indha voice note play aagala", Toast.LENGTH_SHORT).show();
         }
     }
 
@@ -432,20 +432,20 @@ public class MainActivity extends Activity
             java.io.File f = voice.stopNote();
             micButton.setText("🎤");
             if (f != null) {
-                Store.Msg m = new Store.Msg(Store.Msg.FROM_HIM, "வாய்ஸ் நோட்");
+                Store.Msg m = new Store.Msg(Store.Msg.FROM_HIM, "Voice note");
                 m.audioPath = f.getAbsolutePath();
                 addMsg(m);
-                appSay("வாய்ஸ் நோட் சேமிச்சிட்டேன். இதை Instinct-க்கு அனுப்பணும்னா Instinct பட்டனைத் தட்டுங்க. "
-                        + "என்ன செய்யணும்னு இங்க டைப் பண்ணியோ பேசியோ சொல்லுங்க.");
+                appSay("Voice note save aachu. Idha Instinct-ku anuppanumna Instinct button-a thattunga. "
+                        + "Enna pannanum-nu inga type panniyo pesiyo sollunga.");
             }
         } else {
             try {
                 if (voice.startNote(this) != null) {
                     micButton.setText("⏹");
-                    Toast.makeText(this, "பேசுங்க… முடிஞ்சதும் mic-ஐ அழுத்துங்க", Toast.LENGTH_LONG).show();
+                    Toast.makeText(this, "Pesunga… mudinjadhum mic-a azhuthunga", Toast.LENGTH_LONG).show();
                 }
             } catch (Exception e) {
-                Toast.makeText(this, "ரெக்கார்ட் ஆகல: " + e.getMessage(), Toast.LENGTH_LONG).show();
+                Toast.makeText(this, "Record aagala: " + e.getMessage(), Toast.LENGTH_LONG).show();
             }
         }
     }
@@ -475,8 +475,8 @@ public class MainActivity extends Activity
             }
             addClips(picked);
         } else if (requestCode == REQ_PICK_PHOTO && data.getData() != null) {
-            appSay("போட்டோ சேமிச்சிட்டேன்: " + data.getData().getLastPathSegment()
-                    + ". ஓவர்லேயா எங்க வரணும்னு சொல்லுங்க.");
+            appSay("Photo save aachu: " + data.getData().getLastPathSegment()
+                    + ". Overlay-a enga varanum-nu sollunga.");
         } else if (requestCode == REQ_CAMERA && data.getData() != null) {
             addClips(java.util.Collections.singletonList(data.getData()));
         }
@@ -485,7 +485,7 @@ public class MainActivity extends Activity
     private void addClips(List<Uri> picked) {
         for (Uri u : picked) {
             if (clipUris.size() >= 4) {
-                appSay("நாலு க்ளிப் தான் போட முடியும். இதுக்கு மேல வேணும்னா முதல்ல ஒண்ணை நீக்குங்க.");
+                appSay("Naalu clip mattum podalaam. Adhukku mela venumna modhalla onna neekkunga.");
                 break;
             }
             clipUris.add(u);
@@ -496,7 +496,7 @@ public class MainActivity extends Activity
             clips.add(readClip(u));
         }
         updateHeader();
-        appSay("இப்போ " + clips.size() + " க்ளிப் இருக்கு. என்ன எடிட் வேணும்னு சொல்லுங்க.");
+        appSay("Ippo " + clips.size() + " clips irukku. Enna edit venum-nu sollunga.");
     }
 
     private ClipInfo readClip(Uri uri) {
@@ -524,10 +524,10 @@ public class MainActivity extends Activity
     // ---------------- plus menu ----------------
 
     private void showPlusMenu() {
-        String[] items = {"வீடியோ க்ளிப்ஸ் (4 வரை)", "போட்டோ", "கேமரா", "Instinct-க்கு அனுப்பு",
-                "கற்றுக்கொள் (கோர்ஸ்)", "CapCut driver ஆன்", "க்ளிப்ஸ் நிர்வாகம் (" + clips.size() + ")"};
+        String[] items = {"Video clips (4 varaikkum)", "Photo", "Camera", "Instinct-ku anuppu",
+                "Katrokkom (course)", "CapCut driver on", "Clips manage (" + clips.size() + ")"};
         new AlertDialog.Builder(this)
-                .setTitle("என்ன சேர்க்கணும்?")
+                .setTitle("Enna serkkanum?")
                 .setItems(items, (d, which) -> {
                     if (which == 0) {
                         pickClips();
@@ -550,16 +550,16 @@ public class MainActivity extends Activity
 
     private void manageClips() {
         if (clips.isEmpty()) {
-            appSay("இப்போ க்ளிப் எதுவும் இல்ல. + தட்டி சேர்க்கலாம்.");
+            appSay("Ippo clip edhuvum illa. + thatti serkalaam.");
             return;
         }
         String[] names = new String[clips.size() + 1];
         for (int i = 0; i < clips.size(); i++) {
             names[i] = (i + 1) + ". " + clips.get(i).displayName + "  (" + Math.round(clips.get(i).seconds()) + "s)";
         }
-        names[clips.size()] = "எல்லாத்தையும் நீக்கு";
+        names[clips.size()] = "Ellathayum neekku";
         new AlertDialog.Builder(this)
-                .setTitle("க்ளிப்ஸ்")
+                .setTitle("Clips")
                 .setItems(names, (d, which) -> {
                     if (which == clips.size()) {
                         clipUris.clear();
@@ -569,7 +569,7 @@ public class MainActivity extends Activity
                         clips.remove(which);
                     }
                     updateHeader();
-                    appSay("இப்போ " + clips.size() + " க்ளிப் இருக்கு.");
+                    appSay("Ippo " + clips.size() + " clips irukku.");
                 })
                 .show();
     }
@@ -583,7 +583,7 @@ public class MainActivity extends Activity
         try {
             startActivityForResult(i, REQ_PICK_CLIPS);
         } catch (Exception e) {
-            Toast.makeText(this, "ஃபைல் பிக்கர் திறக்கல", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "File picker thirakkala", Toast.LENGTH_SHORT).show();
         }
     }
 
@@ -595,7 +595,7 @@ public class MainActivity extends Activity
         try {
             startActivityForResult(i, REQ_PICK_PHOTO);
         } catch (Exception e) {
-            Toast.makeText(this, "போட்டோ பிக்கர் திறக்கல", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Photo picker thirakkala", Toast.LENGTH_SHORT).show();
         }
     }
 
@@ -604,7 +604,7 @@ public class MainActivity extends Activity
         try {
             startActivityForResult(i, REQ_CAMERA);
         } catch (Exception e) {
-            Toast.makeText(this, "கேமரா திறக்கல", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Camera thirakkala", Toast.LENGTH_SHORT).show();
         }
     }
 
@@ -615,16 +615,16 @@ public class MainActivity extends Activity
             Intent i = new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:" + getPackageName()));
             try {
                 startActivity(i);
-                appSay("முதல்ல 'மற்ற ஆப்கள் மேல காட்டு' அனுமதி கொடுங்க, அப்புறம் CapCut driver ஆன் பண்ணுங்க.");
+                appSay("Modhalla 'Display over other apps' permission kudunga, apram CapCut driver on pannunga.");
                 return;
             } catch (Exception ignored) {
             }
         }
         try {
             startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS));
-            appSay("Accessibility-ல 'Nooru editing driver'-ஐ ஆன் பண்ணுங்க. அப்புறம் இங்க திரும்பி வாங்க.");
+            appSay("Accessibility-la 'Nooru editing driver'-a on pannunga. Apram inga thirumbi vanga.");
         } catch (Exception e) {
-            appSay("செட்டிங்ஸ் திறக்கல. Settings → Accessibility → Nooru editing driver.");
+            appSay("Settings thirakkala. Settings → Accessibility → Nooru editing driver.");
         }
     }
 

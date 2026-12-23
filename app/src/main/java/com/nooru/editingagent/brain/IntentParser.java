@@ -65,6 +65,6 @@ public final class IntentParser {
     /** Words that mean "I did not understand you" should be answered with a question, not a plan. */
     public static String clarifyLine() {
         return String.format(Locale.US,
-                "என்ன பண்ணணும்னு சரியா புரியல. சின்னதா சொல்லுங்க: கட், டெக்ஸ்ட், சவுண்ட், மியூசிக், கலர், ஜூம், எக்ஸ்போர்ட் - இதுல என்ன வேணும்?");
+                "Enna pannanum-nu sariya puriyala. Chinna-a sollunga: cut, text, sound, music, colour, zoom, export - idhula enna venum?");
     }
 }

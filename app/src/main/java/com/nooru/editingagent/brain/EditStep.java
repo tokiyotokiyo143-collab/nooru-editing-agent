@@ -21,7 +21,7 @@ public final class EditStep {
     }
 
     public String render(int number) {
-        String mark = guided ? " (நீங்க செய்யணும்)" : "";
+        String mark = guided ? " (neenga pannanum)" : "";
         return String.format(Locale.US, "%d. %s%s%n   %s", number, title, mark, detail);
     }
 

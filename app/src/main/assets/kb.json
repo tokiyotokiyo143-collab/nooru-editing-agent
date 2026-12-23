@@ -1,137 +1,137 @@
 {
-  "title": "Nooru · கற்றுக்கொள்",
+  "title": "Nooru · Katrokkom",
   "modules": [
     {
-      "title": "CapCut அடிப்படை (இப்போ தயார்)",
+      "title": "CapCut basics (ippo ready)",
       "lessons": [
         {
-          "title": "0. ப்ராஜெக்ட் செட்டப்",
+          "title": "0. Project setup",
           "steps": [
-            "CapCut → New project → க்ளிப்ஸ் டிக் → Add.",
-            "க்ளிப் எதையும் தட்டாமல், Ratio → 9:16.",
-            "ஒவ்வொரு க்ளிப்பையும் ஒரு தடவை ப்ளே பண்ணி சவுண்ட் இருக்கான்னு பாருங்க."
+            "CapCut → New project → clips tick → Add.",
+            "Clip edhuvum select aagaama, Ratio → 9:16.",
+            "Ovvoru clip-um oru thadava play panni sound irukka-nu paarunga."
           ]
         },
         {
-          "title": "1. கட் மற்றும் ட்ரிம்",
+          "title": "1. Cut and trim",
           "steps": [
-            "க்ளிப்பைத் தட்டி highlight பண்ணுங்க.",
-            "இடது ஓரத்தை இழுத்து ஆக்ஷன் ஆரம்பிக்கிற இடத்துக்கு, வலது ஓரத்தை முடியுற இடத்துக்கு.",
-            "நடுவுல நீக்கணும்னா: playhead → Split → Split → நடுப் பகுதியைத் தட்டி Delete.",
-            "ஜாயின்-ஐ ப்ளே பண்ணி பாருங்க; கை மறையுற மாதிரி இருந்தா கொஞ்சம் அதிகமா விடுங்க."
+            "Clip-a thatti highlight pannunga.",
+            "Idathu oratha iluthu action aarambikira idathukkum, valathu oratha mudiyura idathukkum.",
+            "Naduvula neekkanumna: playhead → Split → Split → nadu paagutha thatti Delete.",
+            "Join-a play panni paarunga; kai maraiyura maadhiri irundha konjam adhigama vidunga."
           ]
         },
         {
           "title": "2. J-cut / L-cut",
           "steps": [
-            "இரண்டு க்ளிப் இடையில இடைவெளி இருக்கக்கூடாது.",
-            "J-cut: அடுத்த க்ளிப்போட சவுண்டை 0.3-0.5s இடது பக்கம் இழுங்க.",
-            "L-cut: முதல் க்ளிப்போட சவுண்டை வலது பக்கம் இழுங்க.",
-            "டபுள் சவுண்ட் கேட்டா: clip → Volume → 0."
+            "Rendu clip naduvula gap irukakoodadhu.",
+            "J-cut: adutha clip sound-a 0.3-0.5s idathu pakkam ilunga.",
+            "L-cut: modhal clip sound-a valathu pakkam ilunga.",
+            "Double sound ketta: clip → Volume → 0."
           ]
         },
         {
-          "title": "3. ஸ்பீடு ரேம்ப்",
+          "title": "3. Speed ramp",
           "steps": [
-            "clip → Speed → Curve → preset அல்லது Custom.",
-            "புள்ளியை மேல இழுத்தா வேகம், கீழ இழுத்தா ஸ்லோ (10x முதல் 0.1x).",
-            "பேச்சு இல்லாத நகர்வுல மட்டும் ரேம்ப் பண்ணுங்க.",
-            "தட்டுத் தட்டுன்னா Smooth slow mo ஆன்."
+            "clip → Speed → Curve → preset illa Custom.",
+            "Point-a mela ilutha vegam, keezha ilutha slow (10x mudhal 0.1x).",
+            "Pechu illaadha movement-la mattum ramp pannunga.",
+            "Thatti thattina Smooth slow mo on."
           ]
         },
         {
-          "title": "4. டிரான்சிஷன்",
+          "title": "4. Transition",
           "steps": [
-            "இரண்டு க்ளிப் இடையில உள்ள வெள்ளை சதுரத்தைத் தட்டுங்க.",
-            "டிரான்சிஷன் தேர்ந்தெடுத்து duration சரி பண்ணி ✓.",
-            "Pro பேட்ஜ் இருந்தா தவிர்க்கணும் - வாட்டர் மார்க் வரும்."
+            "Rendu clip naduvula irukura vella chathuratha thattunga.",
+            "Transition therndheduthu duration sari panni ✓.",
+            "Pro badge irundha thavirkkunga - watermark varum."
           ]
         },
         {
-          "title": "5. டெக்ஸ்ட் சரியான இடத்துல",
+          "title": "5. Text sariyaana idathula",
           "steps": [
-            "Text → Add text → வார்த்தை → font/style.",
+            "Text → Add text → vaarthai → font/style.",
             "Animation → In/Out/Loop.",
-            "கீழ மூண்ல ஒரு பங்கு அல்லது மேல இரண்டு பங்கு - முகம், கை, பொருள் மேல விழக்கூடாது.",
-            "ஒரு அல்லது இரண்டு வரி மட்டும்; ஓரத்துல இருந்து கொஞ்சம் இடைவெளி."
+            "Keezha moonu-la oru paagu illa mela rendu paagu - mugam, kai, product mela vizhakoodadhu.",
+            "Oru illa rendu vari mattum; orathula irundhu konjam idaiveli."
           ]
         },
         {
-          "title": "5b. ஆட்டோ கேப்ஷன்",
+          "title": "5b. Auto caption",
           "steps": [
             "Text → Auto captions → Tamil → Generate.",
-            "Edit captions-ல தப்பா வந்த வார்த்தைகளைச் சரி பண்ணுங்க.",
-            "கேப்ஷன் பிளாக்கை ஒரு தடவை நகர்த்தி, ஒவ்வொரு சீன்லயும் முகத்தோட சரி பாருங்க."
+            "Edit captions-la thappa vandha vaarthaiya sari pannunga.",
+            "Caption block-a oru thadava nagarthi, ovvoru scene-layum mugathoda sari paarunga."
           ]
         },
         {
-          "title": "6. சவுண்ட் எஃபெக்ட்",
+          "title": "6. Sound effect",
           "steps": [
-            "playhead-ஐ ஆக்ஷன் இருக்குற ஃப்ரேம்ல வையுங்க.",
-            "Audio → Sounds → preview → + (playhead-ல வரும்).",
-            "peak சரியான இடத்துல வர ட்ராக் செய்யுங்க.",
+            "Playhead-a action irukura frame-la vaiyunga.",
+            "Audio → Sounds → preview → + (playhead-la varum).",
+            "Peak sariyaana idathula vara drag pannunga.",
             "Volume: whoosh 30-50%, impact 50-70%, riser 20-40%, voice 100%.",
-            "வால் பகுதியை ட்ரிம் பண்ணுங்க."
+            "Vaal paagutha trim pannunga."
           ]
         },
         {
-          "title": "7. பேக்ரவுண்ட் மியூசிக்",
+          "title": "7. Background music",
           "steps": [
-            "Audio → Sounds/From device → ட்ராக் → +.",
-            "Audio ducking இருந்தா 6-12 dB; இல்லைனா Volume 15-25% + keyframes.",
-            "பேச்சு முடிஞ்சதும் மியூசிக் மெதுவா மேல வரணும்."
+            "Audio → Sounds/From device → track → +.",
+            "Audio ducking irundha 6-12 dB; illaina Volume 15-25% + keyframes.",
+            "Pechu mudinjadhum music medhuva mela varanum."
           ]
         },
         {
-          "title": "8. கலர் மற்றும் தெளிவு",
+          "title": "8. Colour and clarity",
           "steps": [
             "clip → Adjust → Brightness, Contrast.",
-            "Temperature/Tint - ஷாப் மஞ்சள் வெளிச்சம் போகணும்.",
-            "Saturation சின்னதா; Sharpen கொஞ்சம் (ஓரத்துல வெள்ளை ரேகை வந்தா குறைக்கணும்).",
+            "Temperature/Tint - shop manjal velicham poganum.",
+            "Saturation chinna-a; Sharpen konjam (orathula vella rekai vandha kuraikkanum).",
             "Apply to all."
           ]
         },
         {
-          "title": "9. எக்ஸ்போர்ட்",
+          "title": "9. Export",
           "steps": [
-            "9:16, முகமும் எழுத்தும் வெட்டலையா பாருங்க.",
-            "Export → 1080p → 30 fps (60 fps ஷூட் பண்ணிருந்தா 60) → Higher → MP4/H.264.",
-            "எக்ஸ்போர்ட் ஆனதும் போன்ல ப்ளே பண்ணி பாருங்க."
+            "9:16-a irukka, mugamum ezhuthum vettalaiya paarunga.",
+            "Export → 1080p → 30 fps (60 fps shoot pannirundha 60) → Higher → MP4/H.264.",
+            "Export aanadhum phone-la play panni paarunga."
           ]
         },
         {
-          "title": "10. கீஃப்ரேம், ப்ளர், ஓவர்லே, வட்ட ஜூம்",
+          "title": "10. Keyframe, blur, overlay, circle zoom",
           "steps": [
-            "கீஃப்ரேம்: diamond(+) → நகர்த்து → diamond → ஜூம்/பேன்.",
-            "ப்ளர் பின்னணி: base-ல Blur → Overlay அதே க்ளிப் → Remove BG → சவுண்ட் மியூட்.",
-            "ஓவர்லே: Overlay → Add overlay → சின்னதா, முகம் தவிர.",
-            "வட்ட ஜூம்: overlay 1.5-2x → Mask → Circle → Feather → keyframe."
+            "Keyframe: diamond(+) → nagarthu → diamond → zoom/pan.",
+            "Blur background: base-la Blur → Overlay adhe clip → Remove BG → sound mute.",
+            "Overlay: Overlay → Add overlay → chinna-a, mugam thavira.",
+            "Circle zoom: overlay 1.5-2x → Mask → Circle → Feather → keyframe."
           ]
         }
       ]
     },
     {
-      "title": "Module 1 · Composition, Shots & Camera Angles (8 பாடம்)",
+      "title": "Module 1 · Composition, Shots & Camera Angles (8 lessons)",
       "lessons": []
     },
     {
-      "title": "Module 2 · Primary Editing Steps & Storytelling (22 பாடம்)",
+      "title": "Module 2 · Primary Editing Steps & Storytelling (22 lessons)",
       "lessons": []
     },
     {
-      "title": "Module 3 · Retention Editing (21 பாடம்)",
+      "title": "Module 3 · Retention Editing (21 lessons)",
       "lessons": []
     },
     {
-      "title": "Module 4 · Advanced Editing & Storytelling (20 பாடம்)",
+      "title": "Module 4 · Advanced Editing & Storytelling (20 lessons)",
       "lessons": []
     },
     {
-      "title": "Module 5 · Colour & Audio (8 பாடம்)",
+      "title": "Module 5 · Colour & Audio (8 lessons)",
       "lessons": []
     },
     {
-      "title": "Module 6 · Updates (12 பாடம்)",
+      "title": "Module 6 · Updates (12 lessons)",
       "lessons": []
     }
   ]

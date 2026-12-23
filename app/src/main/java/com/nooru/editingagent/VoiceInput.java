@@ -37,7 +37,7 @@ public final class VoiceInput {
         i.putExtra(RecognizerIntent.EXTRA_LANGUAGE, "ta-IN");
         i.putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, "ta-IN");
         i.putExtra(RecognizerIntent.EXTRA_ONLY_RETURN_LANGUAGE_PREFERENCE, false);
-        i.putExtra(RecognizerIntent.EXTRA_PROMPT, "பேசுங்க");
+        i.putExtra(RecognizerIntent.EXTRA_PROMPT, "Pesunga");
         i.putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true);
         i.putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 3);
         try {
