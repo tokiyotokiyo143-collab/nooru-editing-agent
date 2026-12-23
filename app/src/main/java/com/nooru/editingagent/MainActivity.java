@@ -525,7 +525,7 @@ public class MainActivity extends Activity
 
     private void showPlusMenu() {
         String[] items = {"வீடியோ க்ளிப்ஸ் (4 வரை)", "போட்டோ", "கேமரா", "Instinct-க்கு அனுப்பு",
-                "கற்றுக்கொள் (கோர்ஸ்)", "CapCut driver ஆன்"};
+                "கற்றுக்கொள் (கோர்ஸ்)", "CapCut driver ஆன்", "க்ளிப்ஸ் நிர்வாகம் (" + clips.size() + ")"};
         new AlertDialog.Builder(this)
                 .setTitle("என்ன சேர்க்கணும்?")
                 .setItems(items, (d, which) -> {
@@ -539,9 +539,37 @@ public class MainActivity extends Activity
                         onSharePlan();
                     } else if (which == 4) {
                         LearnActivity.open(this);
-                    } else {
+                    } else if (which == 5) {
                         openDriverSettings();
+                    } else {
+                        manageClips();
                     }
+                })
+                .show();
+    }
+
+    private void manageClips() {
+        if (clips.isEmpty()) {
+            appSay("இப்போ க்ளிப் எதுவும் இல்ல. + தட்டி சேர்க்கலாம்.");
+            return;
+        }
+        String[] names = new String[clips.size() + 1];
+        for (int i = 0; i < clips.size(); i++) {
+            names[i] = (i + 1) + ". " + clips.get(i).displayName + "  (" + Math.round(clips.get(i).seconds()) + "s)";
+        }
+        names[clips.size()] = "எல்லாத்தையும் நீக்கு";
+        new AlertDialog.Builder(this)
+                .setTitle("க்ளிப்ஸ்")
+                .setItems(names, (d, which) -> {
+                    if (which == clips.size()) {
+                        clipUris.clear();
+                        clips.clear();
+                    } else {
+                        clipUris.remove(which);
+                        clips.remove(which);
+                    }
+                    updateHeader();
+                    appSay("இப்போ " + clips.size() + " க்ளிப் இருக்கு.");
                 })
                 .show();
     }
