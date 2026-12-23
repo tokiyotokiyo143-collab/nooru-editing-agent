@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Nooru Editing Agent</string>
+    <string name="accessibility_label">Nooru editing driver</string>
+    <string name="accessibility_description">Nooru uses this to tap the buttons inside CapCut for you, one step at a time, while you watch. It never reads passwords and never leaves CapCut.</string>
+</resources>
