@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.Nooru" parent="Theme.Material3.DayNight.NoActionBar">
-        <item name="colorPrimary">#E0356B</item>
-        <item name="colorOnPrimary">#FFFFFF</item>
-        <item name="colorSecondary">#1B6FE0</item>
+    <style name="Theme.Nooru" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:statusBarColor">#FBFAF7</item>
+        <item name="android:windowLightStatusBar">true</item>
     </style>
 </resources>

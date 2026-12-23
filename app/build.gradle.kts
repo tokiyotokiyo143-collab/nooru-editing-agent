@@ -44,13 +44,11 @@ android {
   }
 }
 
-dependencies {
-  implementation(libs.androidx.core)
-  implementation(libs.androidx.appcompat)
-  implementation(libs.material)
-  implementation(libs.androidx.recyclerview)
+tasks.withType<JavaCompile>().configureEach {
+  options.encoding = "UTF-8"
+}
 
+dependencies {
+  // No third-party libraries: platform widgets only, so the app has no network code and a small APK.
   testImplementation(libs.junit)
-  testImplementation(libs.robolectric)
-  testImplementation(libs.androidx.test.core)
 }
