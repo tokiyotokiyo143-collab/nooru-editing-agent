@@ -117,11 +117,23 @@ public class MainActivity extends Activity
         root.setOrientation(LinearLayout.VERTICAL);
         root.setBackgroundColor(Color.parseColor("#FBFAF7"));
 
+        LinearLayout topRow = new LinearLayout(this);
+        topRow.setOrientation(LinearLayout.HORIZONTAL);
+        topRow.setGravity(Gravity.CENTER_VERTICAL);
+        topRow.setPadding(dp(16), dp(12), dp(8), dp(6));
+
         header = new TextView(this);
-        header.setPadding(dp(16), dp(14), dp(16), dp(8));
         header.setTextColor(Color.parseColor("#111111"));
-        header.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
-        root.addView(header);
+        header.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
+        topRow.addView(header, new LinearLayout.LayoutParams(0,
+                ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+
+        Button learn = new Button(this);
+        learn.setAllCaps(false);
+        learn.setText("கற்று");
+        learn.setOnClickListener(v -> LearnActivity.open(this));
+        topRow.addView(learn, new LinearLayout.LayoutParams(dp(78), dp(44)));
+        root.addView(topRow);
 
         scroll = new ScrollView(this);
         LinearLayout.LayoutParams scrollLp = new LinearLayout.LayoutParams(
@@ -248,7 +260,10 @@ public class MainActivity extends Activity
         header.setText("நூறு · " + (store.account().isEmpty() ? "" : store.account())
                 + " · " + (driver ? "CapCut driver ON" : "CapCut driver OFF")
                 + " · clips " + clips.size() + "/4");
-        header.setOnClickListener(v -> openDriverSettings());
+        header.setOnLongClickListener(v -> {
+            LearnActivity.open(this);
+            return true;
+        });
     }
 
     // ---------------- chat ----------------
@@ -509,7 +524,8 @@ public class MainActivity extends Activity
     // ---------------- plus menu ----------------
 
     private void showPlusMenu() {
-        String[] items = {"வீடியோ க்ளிப்ஸ் (4 வரை)", "போட்டோ", "கேமரா", "Instinct-க்கு அனுப்பு"};
+        String[] items = {"வீடியோ க்ளிப்ஸ் (4 வரை)", "போட்டோ", "கேமரா", "Instinct-க்கு அனுப்பு",
+                "கற்றுக்கொள் (கோர்ஸ்)", "CapCut driver ஆன்"};
         new AlertDialog.Builder(this)
                 .setTitle("என்ன சேர்க்கணும்?")
                 .setItems(items, (d, which) -> {
@@ -519,8 +535,12 @@ public class MainActivity extends Activity
                         pickPhoto();
                     } else if (which == 2) {
                         openCamera();
-                    } else {
+                    } else if (which == 3) {
                         onSharePlan();
+                    } else if (which == 4) {
+                        LearnActivity.open(this);
+                    } else {
+                        openDriverSettings();
                     }
                 })
                 .show();

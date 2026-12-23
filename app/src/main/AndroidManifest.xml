@@ -43,6 +43,10 @@
             </intent-filter>
         </activity>
 
+        <activity
+            android:name=".LearnActivity"
+            android:exported="false" />
+
         <service
             android:name=".capcut.CapCutAccessibilityService"
             android:exported="true"
